@@ -121,11 +121,10 @@ async def handle_client(reader, writer):
     message = data.decode()
     addr = writer.get_extra_info('peername')
     print(f"Received {message} from {addr}")
-    with open(log_file_path, "a") as log_file:
-        log_file.write(f"Message: {message}\n")
+
     # Dividi il messaggio per ottenere bitrate e dimensione
     bitrate, file_size, data_size = map(int, message.split(','))
-    
+
     # Invia ACK al client
     writer.write(b'ACK')
     await writer.drain()
@@ -140,8 +139,7 @@ async def handle_client(reader, writer):
         received_data = np.frombuffer(received_data, dtype=np.int16)
     else:
         received_data = np.frombuffer(received_data, dtype=np.float32)
-    
-    print("Start computing")
+
     yApp_lite = compute(received_data, br)
     writer.write(str(yApp_lite[0]).encode())
 

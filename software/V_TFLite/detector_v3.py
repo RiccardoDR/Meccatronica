@@ -55,20 +55,11 @@ def get_sample():
             else:
                 data = data + s.recv(blocksize)
     myblock = np.frombuffer(data, dtype=np.float32)
-    with open(log_file_path, "a") as log_file:
-        log_file.write(f"nframes: {nframes}, nblocks: {nblocks}, samplerate: {samplerate}, seconds: {seconds}\n")
-        log_file.write(f"MyBlock Size (bytes): {len(data)}, Samples: {myblock.size}\n")
  
     # Separare i canali (sinistro e destro)
     stereo_data = myblock.reshape(-1, 2)  # (n_samples, 2) per 2 canali
     left_channel = stereo_data[:, 0]  # Primo canale (sinistro)
     right_channel = stereo_data[:, 1]  # Secondo canale (destro)
-
-    timestr = "/home/pi/data/Detections/" + time.strftime("%Y-%m-%d %H:%M:%S") + ".wav"
-    wavfile.write(timestr, samplerate, np.stack((left_channel, right_channel), axis=-1))  # Salva stereo
-
-    with open(log_file_path, "a") as log_file:
-        log_file.write(f"samplerate: {samplerate}\nleft_channel: {len(left_channel)}\nright_channel: {len(right_channel)}\n")
 
     return samplerate, left_channel, right_channel
 
@@ -76,36 +67,44 @@ async def send_wavefile(num, wave, bitrate, result):
     global serverName
     global serverPort
 
-    # Combina i canali sinistro e destro in un unico array stereo
-    data_size = wave.itemsize
-    wave_content = wave.tobytes()    
-    port = serverPort + int(num)
+    try:
+        # Combina i canali sinistro e destro in un unico array stereo
+        data_size = wave.itemsize
+        wave_content = wave.tobytes()
+        port = serverPort + int(num)
 
-    # Ottieni il bitrate e la dimensione del file
-    file_size = len(wave_content)
-    # Connettiti al server
-    reader, writer = await asyncio.open_connection(serverName, port)
-    # Invia il bitrate e la dimensione al server
-    writer.write(f"{bitrate},{file_size},{data_size}".encode())
-    await writer.drain()
+        with open(log_file_path, "a") as log_file:
+            log_file.write(f"CONNECTION PORT: {port}\n")
 
-    # Attendi l'ACK dal server
-    ack = await reader.read(3)
-    if ack != b'ACK':
-        print("Errore: ACK non ricevuto")
+        # Ottieni il bitrate e la dimensione del file
+        file_size = len(wave_content)
+        # Connettiti al server
+        reader, writer = await asyncio.open_connection(serverName, port)
+
+        # Invia il bitrate e la dimensione al server
+        writer.write(f"{bitrate},{file_size},{data_size}".encode())
+        await writer.drain()
+
+        # Attendi l'ACK dal server
+        ack = await reader.read(3)
+        if ack != b'ACK':
+            print("Errore: ACK non ricevuto")
+            writer.close()
+            return
+
+        # Invia il file audio al server
+        writer.write(wave_content)
+        await writer.drain()
+
+        response = await reader.read()
+        result[num] = response
+
+        # Chiudi la connessione
         writer.close()
-        return
-
-    # Invia il file audio al server
-    writer.write(wave_content)
-    await writer.drain()
-
-    response = await reader.read()
-    result[num] = response
-
-    # Chiudi la connessione
-    writer.close()
-    await writer.wait_closed()
+        await writer.wait_closed()
+    except Exception as e:
+        with open(log_file_path, "a") as log_file:
+                log_file.write(f"ERRORE: {e}")
     
 if __name__ == "__main__":
     try:
@@ -117,6 +116,7 @@ if __name__ == "__main__":
             nsec = 0.2  # spezzone da 0.2 secondi
             # spezzone globale da 0.6 secondi (utile per confronti)
             results = [None] * 3
+
             blk1_left = left_channel[int(i * br * nsec):int((i * br * nsec) + br * nsec * 3)]
             #blk1_right = right_channel[int(i * br * nsec):int((i * br * nsec) + br * nsec * 3)]
             asyncio.run(send_wavefile(0, blk1_left, br, results))
@@ -129,18 +129,17 @@ if __name__ == "__main__":
             i += 1
             blk3_left = left_channel[int(i * br * nsec):int((i * br * nsec) + br * nsec * 3)]
             #blk3_right = right_channel[int(i * br * nsec):int((i * br * nsec) + br * nsec * 3)]
-            asyncio.run(send_wavefile(2, blk3_left, br, results)) 
-            
+            asyncio.run(send_wavefile(2, blk3_left, br, results))
+
             # Calcola la media dei risultati
             detection = (float(results[0].decode().strip('][')) +
                         float(results[1].decode().strip('][')) +
                         float(results[2].decode().strip(']['))) / 3
 
-            if detection >= 0:
-                logging.info("Dolphin detected")
+            if detection >= 0.5:
                 timestr = "/home/pi/data/Detections/" + time.strftime("%Y-%m-%d %H:%M:%S") + ".wav"
                 wavfile.write(timestr, br, np.stack((left_channel, right_channel), axis=-1))  # Salva stereo
-                
+
                 # Esegui il comando per il rilevamento della direzione
                 import subprocess
                 result = subprocess.run(
@@ -148,7 +147,10 @@ if __name__ == "__main__":
                     text=True,  # Per ottenere l'output come stringa
                     capture_output=True  # Per catturare output e errori
                 )
-                
+
+                with open(log_file_path, "a") as log_file:
+                    log_file.write(f"{result.stdout}\n")
+
                 # Accendo i relay
                 GPIO.setmode(GPIO.BCM)
                 PIN_ALIMENTAZIONE = 17
@@ -176,12 +178,11 @@ if __name__ == "__main__":
                 GPIO.setup(PIN_SINISTRO, GPIO.IN)
                 GPIO.setup(PIN_DESTRO, GPIO.IN)
                 GPIO.cleanup()
-            
-            print(detection)
+
             # Scrivi il valore di detection nel file di log
             with open(log_file_path, "a") as log_file:
-                log_file.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} - Detection: {detection}\n")
-            
+                log_file.write(f"Detection: {detection}\n")
+
             time.sleep(1)
     except Exception as e:
         with open(log_file_path, "a") as log_file:
