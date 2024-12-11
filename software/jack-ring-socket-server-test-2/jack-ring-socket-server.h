@@ -27,7 +27,8 @@
 #ifndef GLOBALS
 #define GLOBALS
 extern sample_ring MyRing;
-extern jack_port_t *input_port;
+extern jack_port_t *input_port_left;
+extern jack_port_t *input_port_right;
 extern jack_port_t *output_port;
 extern jack_client_t *client;
 extern char doc[];

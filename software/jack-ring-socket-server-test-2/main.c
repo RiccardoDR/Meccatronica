@@ -15,7 +15,8 @@
 sample_ring MyRing;
 
 // inizialize jack-client environment
-jack_port_t *input_port;
+jack_port_t *input_port_left;
+jack_port_t *input_port_right;
 jack_port_t *output_port;
 jack_client_t *client;
 
@@ -56,10 +57,10 @@ int main (int argc, char *argv[]) {
 		fprintf (stderr, "unique name `%s' assigned\n", jack_get_client_name(client));
 	}
 
-       // inizializzo struttura dati
-       int nelements = jack_get_sample_rate(client) / jack_get_buffer_size(client) * arguments.seconds;  // manca n seconds!
-       create_sample_ring(&MyRing, nelements, jack_get_sample_rate (client), jack_get_buffer_size(client), arguments.seconds);
-       ring_debug(&MyRing);
+	// inizializzo struttura dati
+	int nelements = jack_get_sample_rate(client) / jack_get_buffer_size(client) * arguments.seconds;  // manca n seconds!
+	create_sample_ring(&MyRing, nelements, jack_get_sample_rate (client), jack_get_buffer_size(client), arguments.seconds);
+	ring_debug(&MyRing);
 	/* tell the JACK server to call `process()' whenever
 	   there is work to be done.
 	*/
@@ -73,14 +74,19 @@ int main (int argc, char *argv[]) {
 
 	jack_on_shutdown (client, jack_shutdown, 0);
 
-	input_port = jack_port_register (client, "input",
-					 JACK_DEFAULT_AUDIO_TYPE,
-					 JackPortIsInput, 2);
+	// Registrazione delle porte di ingresso
+    input_port_left = jack_port_register(client, "input_left",
+                                         JACK_DEFAULT_AUDIO_TYPE,
+                                         JackPortIsInput, 0);
 
-	if (input_port == NULL) {
-		fprintf(stderr, "no more JACK ports available\n");
-		exit (1);
-	}
+    input_port_right = jack_port_register(client, "input_right",
+                                          JACK_DEFAULT_AUDIO_TYPE,
+                                          JackPortIsInput, 0);
+
+	if (input_port_left == NULL || input_port_right == NULL) {
+        fprintf(stderr, "no more JACK ports available\n");
+        exit(1);
+    }
 
 	/* Tell the JACK server that we are ready to roll.  Our
 	 * process() callback will start running now. */
@@ -98,17 +104,21 @@ int main (int argc, char *argv[]) {
 	 * it.
 	 */
 
-        printf("passo 1\n");
 	ports = jack_get_ports (client, NULL, NULL,
-				JackPortIsPhysical|JackPortIsOutput);
+							JackPortIsPhysical|JackPortIsOutput);
+
 	if (ports == NULL) {
 		fprintf(stderr, "no physical capture ports\n");
 		exit (1);
 	}
 
-	if (jack_connect (client, ports[0], jack_port_name (input_port))) {
-		fprintf (stderr, "cannot connect input ports\n");
-	}
+	if (jack_connect(client, ports[0], jack_port_name(input_port_left))) {
+        fprintf(stderr, "cannot connect left input port\n");
+    }
+
+    if (jack_connect(client, ports[1], jack_port_name(input_port_right))) {
+        fprintf(stderr, "cannot connect right input port\n");
+    }
 
 
 	free (ports);
