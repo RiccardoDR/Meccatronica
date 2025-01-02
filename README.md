@@ -6,107 +6,111 @@ Progetto di rilevamento e analisi di sorgenti sonore subacquee, sviluppato come 
 
 ## Descrizione
 
-LIFE DELFI è un sistema progettato per rilevare, analizzare e localizzare sorgenti acustiche subacquee, come i suoni emessi dai delfini. Utilizzando una combinazione di idrofoni, un Raspberry Pi Zero 2W e algoritmi avanzati, il sistema consente di:
+LIFE DELFI è un sistema avanzato per il monitoraggio delle sorgenti acustiche subacquee, con particolare attenzione ai suoni emessi dai delfini. Sfruttando un'architettura basata su hardware economico e algoritmi sofisticati, il sistema offre le seguenti funzionalità principali:
 
-- Rilevare sorgenti sonore utilizzando l'ecolocalizzazione.
-- Stimare la direzione e la distanza della sorgente sonora tramite la differenza temporale di arrivo (TDOA).
-- Identificare le vocalizzazioni dei delfini tramite analisi del loro spettrogramma e reti neurali.
-- Identificarsi come Preda o Predatore per allontanare o allontanarsi dai delfini
+- Rilevamento acustico: Identificazione delle sorgenti sonore mediante ecolocalizzazione.
+- Localizzazione: Calcolo della direzione e distanza della sorgente tramite la differenza temporale di arrivo (TDOA).
+- Classificazione sonora: Identificazione delle vocalizzazioni dei delfini utilizzando analisi del segnale e reti neurali.
+- Risposta comportamentale: Simulazione di un comportamento di predatore per interagire con i delfini.
 
 ## Requisiti Hardware
 
-- Raspberry Pi Zero 2W
-- Scheda HiFiBerry DAC+ ADC Pro
-- Idrofoni (funzionalità di trasmissione e ricezione)
-- Preamplificatore
-- Custodia impermeabile
-- Alimentazione per funzionamento continuo
+- Raspberry Pi Zero 2W: Un microcomputer compatto per l'elaborazione in tempo reale.
+- Scheda HiFiBerry DAC+ ADC Pro: Per la registrazione e riproduzione audio di alta qualità.
+- Idrofoni: Sensori subacquei per la cattura dei segnali acustici.
+- Preamplificatore: Per amplificare i segnali in ingresso dagli idrofoni.
+- Custodia impermeabile: Protezione per l'hardware in ambienti subacquei.
+- Alimentazione dedicata: Per garantire un funzionamento continuo del sistema.
 
 ## Requisiti Software
 
-Ambiente Operativo: 
-- Raspbian OS Lite
-- Supporto GPIO
-- Framework ALSA
-
-Liberie Python:
-- Numpy
-- Scipy
+- Sistema Operativo: Raspbian OS Lite.
+- Framework ALSA: Per la gestione dell’audio.
+- Python:
+  - Numpy: Elaborazione numerica.
+  - Scipy: Analisi dei segnali.
 
 ## Struttura repository
 
 ```
-├── docs/
-│   └── Deliverable1.xlsx
-│   └── Deliverable2.pdf
-│   └── Deliverable3.pdf
-│   └── Deliverable4.pdf
-│   └── Presentazione.pptx
-│   └── Req_GANTT.pptx
-│   └── manuale_utente.pdf
+── docs/
+│   ├── Deliverable1.xlsx           # Deliverable 1
+│   ├── Deliverable2.pdf            # Deliverable 2
+│   ├── Deliverable3.pdf            # Deliverable 3
+│   ├── Deliverable4.pdf            # Deliverable 4
+│   ├── Presentazione.pptx          # Presentazione del progetto
+│   ├── Req_GANTT.pptx              # Requisiti e GANTT
+│   ├── manuale_utente.pdf          # Manuale per l'utente finale
 ├── os/
-│   └── delfi.iso
+│   ├── delfi.iso.zip               # Immagine compressa del sistema operativo custom
 ├── hardware/
 │   ├── schemi/                     # Schemi elettronici e PCB
-│   ├── idrofoni/                   # Dettagli e specifiche sugli idrofoni
+│   ├── idrofoni/                   # Specifiche tecniche sugli idrofoni
 ├── software/
-│   ├── cgi-bin/                    # Script bash per l'utilizzo del sistema di acqusizione e localizzazione
-│   ├── Ecolocalizzazione/  
-│       ├── Audio/                  # Audio per il testing della localizzazione
-│       ├── direzione.py            # Script python per la localizzazione di una sorgente sonora
-│   ├── jack-ring-socket-server/    # Socket Server per la registrazione stereo in tempo reale
-│   ├── V_TFLite/                   # Socket Server per l'elaborazione del segnale audio
+│   ├── cgi-bin/                    # Script Bash per il controllo del sistema
+│   ├── Ecolocalizzazione/          # Modulo per il rilevamento sonoro
+│       ├── Audio/                  # Audio di test
+│       ├── direzione.py            # Script per la localizzazione della sorgente
+│   ├── jack-ring-socket-server/    # Server per la registrazione audio stereo
+│   ├── V_TFLite/                   # Algoritmi di elaborazione del segnale
 ├── test/
 │   ├── tc1/                        # Test di campionamento
 │   ├── tc2/                        # Test di localizzazione
 │   ├── tc3/                        # Test di impermeabilità
-└── README.md                       # Descrizione del progetto
+└── README.md                       # Documentazione del progetto
 ```
 
-## Demo
+## Test
 
-È possibile testare lo script di localizzazione senza installare il sistema operativo. Per eseguire lo script è necessario avere `python3` installato. 
-La funzione main ha bisogno di un parametro per eseguire la localizzazione, questo parametro deve essere un audio stereo in formato `wav`.
-+ `<audio>`: Specifica il percorso dell'audio.
-Il comando per l'utilizzo specificando un audio è il seguente:
-```bash
-python3 direzione.py '<immagine>'
-```
-Se non si desidera provare su specifici audio, nella cartella di progetto sono presenti degl'audio di prova.
+È possibile testare il modulo di localizzazione senza la necessità di installare il sistema operativo custom.
 
-### Esempio
+### Requisiti:
 
-Prima di tutto bisogna posizionarsi all'interno della cartella di progetto contenente lo script python:
+- `python3` installato sul sistema.
+- File audio stereo in formato `.wav` come input per la localizzazione.
+
+### Esempio di utilizzo
+
+Posizionarsi nella directory del progetto:
 ```bash
 cd software/Ecolocalizzazione
 ```
-Di seguito è riportato il comando per testare lo script su un audio della cartella `Audio`:
+Per eseguire lo script direzione.py:
+```bash
+python3 direzione.py '<percorso_audio>'
+```
+Se non si dispone di un file audio personalizzato, nella directory Audio/ sono presenti file di esempio per il testing.
 ```bash
 python3 direzione.py 'Audio/0gradi.wav'
 ```
 
 ### Risultati
 
-I risultati della localizzazione verranno mostrati direttamente nella riga di comando:
+Il risultato della localizzazione verrà visualizzato direttamente nel terminale, ad esempio:
 ```
 Il suono arriva esattamente dal centro (0-3 gradi)
 ```
 
 ## Installazione
 
-Per l'installazione e l'utilizzo di questo sistema è necessario installare sul raspberry il file iso `delfi.iso` all'interno della cartella `os`. Per fare ciò è necessario installlare [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Una volta installato sarà necessario inserire il dispositivo raspberry, il sistema operativo custom ed infine la sd card sulla quale andare ad installare il sistema operativo.
+Per iniziare, è necessario scaricare il file delfi.iso, che rappresenta l'immagine del sistema operativo custom, dalla cartella os/ all'interno del repository del progetto. Successivamente, si utilizza il software [Raspberry Pi Imager](https://www.raspberrypi.com/software/), uno strumento gratuito e ufficiale, per trasferire questa immagine sulla scheda SD che verrà utilizzata nel Raspberry Pi.
 
-![imager]('image/imager.png')
+La procedura si svolge in diversi passaggi. Prima di tutto, si apre il programma Raspberry Pi Imager e si seleziona il file delfi.iso come sistema operativo da scrivere. Poi si specifica la scheda SD come dispositivo di destinazione. Una volta confermate queste scelte, si avvia la scrittura dell'immagine sulla scheda. Al termine del processo, la scheda SD è pronta per essere inserita nel Raspberry Pi, consentendo così l'avvio del sistema operativo custom progettato appositamente per il progetto.
 
-Appena quest'ultimo verrà installato l'sd sarà pronta per essere inserita all'interno del raspberry.
+![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
+
+Questa configurazione è essenziale per il corretto funzionamento delle funzionalità del progetto, come la registrazione e l'analisi dei dati acustici.
 
 ## Utilizzo
 
-Una volta avviato, viene generata una rete Wi-Fi `AIDD` accessibile tramite PC o telefono. Per l'utilizzo del sistema è disponibile un'interfaccia grafica all'indirizzo `10.0.0.1`.
-
-![interfaccia]('image/home.png')
+All'avvio, il sistema crea una rete Wi-Fi denominata `AIDD`, accessibile tramite PC o smartphone. L'interfaccia grafica è disponibile all'indirizzo:
+```
+http://10.0.0.1
+```
 
 Dall'interfaccia è possibile accedere a tutte le funzionalità legate all'utilizzo del raspberry, come emissione, registrazione audio e del sistema di localizzazione. Le funzionalità principali sono: 
+
+![interfaccia]('image/home.png')
 
 ### AI Detector
 
