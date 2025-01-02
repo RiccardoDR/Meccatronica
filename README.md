@@ -35,7 +35,7 @@ Liberie Python:
 
 ## Struttura repository
 
-```css
+```
 ├── docs/
 │   └── Deliverable1.xlsx
 │   └── Deliverable2.pdf
@@ -123,3 +123,10 @@ Dall'interfaccia è possibile accedere a tutte le funzionalità legate all'utili
 ### Data Archive
 
 
+## Contributors
+
+| Contributor Name      | GitHub                                  |
+|:----------------------|:----------------------------------------|
+| ⭐ **Scotini Matteo**  | [Click here](https://github.com/) |
+| ⭐ **De Ritis Riccardo**   | [Click here](https://github.com/RiccardoDR) |
+| ⭐ **Iannotti Andrea**   | [Click here](https://github.com/) |
