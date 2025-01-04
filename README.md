@@ -67,7 +67,7 @@ Assicura un funzionamento stabile e continuo del sistema.
 ## Struttura repository
 
 ```
-── docs/
+│── docs/
 │   ├── Deliverable1.xlsx           # Deliverable 1
 │   ├── Deliverable2.pdf            # Deliverable 2
 │   ├── Deliverable3.pdf            # Deliverable 3
@@ -256,7 +256,7 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
         ```
       
     - In alternativa, è possibile ricevere i risultati in *tempo reale* su un secondo dispositivo via `UART`.
-        1. Collegare i dispositivi via UART.
+        1. Collegare il dispositivo via UART.
          
         2. Installare python3 sul secondo dispositivo:
             ```bash
