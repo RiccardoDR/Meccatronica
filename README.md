@@ -75,6 +75,9 @@ Assicura un funzionamento stabile e continuo del sistema.
 │   ├── Presentazione.pptx          # Presentazione del progetto
 │   ├── Req_GANTT.pptx              # Requisiti e GANTT
 │   ├── manuale_utente.pdf          # Manuale per l'utente finale
+├── image/
+│   ├── imager.pdf                  # Raspberry Pi Imager
+│   ├── interfaccia.pdf             # Interfaccia grafica
 ├── os/
 │   ├── delfi.iso.zip               # Immagine compressa del sistema operativo custom
 ├── hardware/
