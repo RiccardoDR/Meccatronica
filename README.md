@@ -106,17 +106,19 @@ Sono disponibili diversi test per verificare il corretto funzionamento dei modul
 ### Esempio di utilizzo
 
 1. Posizionarsi nella directory del progetto:
-```bash
-cd software/Ecolocalizzazione
-```
+   ```bash
+   cd software/Ecolocalizzazione
+   ```
+   
 2. Eseguire lo script `direzione.py` passando un file audio in input:
-```bash
-python3 direzione.py '<percorso_audio>'
-```
+   ```bash
+   python3 direzione.py '<percorso_audio>'
+   ```
+   
 Se non si dispone di un file audio personalizzato, utilizzare quelli presenti nella cartella `Audio/` (es: `0gradi.wav`):
-```bash
-python3 direzione.py 'Audio/0gradi.wav'
-```
+   ```bash
+   python3 direzione.py 'Audio/0gradi.wav'
+   ```
 
 ### Risultati
 
@@ -141,7 +143,9 @@ Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un sof
  
 4. Avvio su Raspberry Pi\
 Inserire la SD card nel Raspberry Pi e accendere il dispositivo. Il sistema si avvierà con l’immagine personalizzata.
+
 ![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
+
 Questa configurazione garantisce la corretta esecuzione delle funzionalità di registrazione, analisi e trasmissione dell’audio.
 
 ## Utilizzo utente
