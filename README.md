@@ -2,33 +2,67 @@
 
 # LIFE DELFI: DEep Life Acoustic Finder
 
-Progetto di rilevamento e analisi di sorgenti sonore subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
+LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
 
-## Descrizione
+## Indice
 
-LIFE DELFI è un sistema avanzato per il monitoraggio delle sorgenti acustiche subacquee, con particolare attenzione ai suoni emessi dai delfini. Sfruttando un'architettura basata su hardware economico e algoritmi sofisticati, il sistema offre le seguenti funzionalità principali:
+1. [Che cos'è LIFE DELFI](#che-cosè-life-delfi)
+2. [Caratteristiche Principali](#caratteristiche-principali)
+3. [Requisiti Hardware](#requisiti-hardware)
+4. [Requisiti Software](#requisiti-software)
+5. [Struttura Repository](#struttura-repository)
+6. [Test](#test)
+7. [Installazione](#installazione)
+8. [Utilizzo Utente](#utilizzo-utente)
+   - [AI Detector](#ai-detector)
+   - [Audio Recording](#audio-recording)
+   - [Audio Output](#audio-output)
+   - [Data Archive](#data-archive)
+9. [Utilizzo Utente Esperto](#utilizzo-utente-esperto)
+10. [Contributors](#contributors)
 
-- Rilevamento acustico: Identificazione delle sorgenti sonore mediante ecolocalizzazione.
-- Localizzazione: Calcolo della direzione e distanza della sorgente tramite la differenza temporale di arrivo (TDOA).
-- Classificazione sonora: Identificazione delle vocalizzazioni dei delfini utilizzando analisi del segnale e reti neurali.
-- Risposta comportamentale: Simulazione di un comportamento di predatore per interagire con i delfini.
+## Che cos'è LIFE DELFI
+
+LIFE DELFI nasce dall’esigenza di monitorare le attività acustiche marine, con particolare attenzione ai delfini. Il progetto integra componenti hardware a basso costo e algoritmi di elaborazione del segnale, permettendo:
+- L’identificazione e la localizzazione di sorgenti sonore sottomarine (per esempio, i suoni emessi dai delfini).
+- L’esecuzione di strategie di response (come l’emissione di suoni di predatori) per studiare comportamenti e interazioni.
+
+## Caratteristiche Principali
+
+1. **Localizzazione**\
+Identificazione di sorgenti sonore subacquee grazie all’analisi della Differenza Temporale di Arrivo (TDOA), stima direzione di arrivo di un segnale sonoro.
+3. **Classificazione Sonora**\
+Gli algoritmi di Machine Learning (in particolare reti neurali e modelli TensorFlow Lite) identificano i suoni di delfini tra altri segnali sottomarini.
+4. **Risposta Comportamentale**\
+Integra la possibilità di emettere suoni di predatori (ad esempio, orche) per comprendere reazioni e comportamenti dei cetacei.
+5. **Interfaccia User-Friendly**\
+Include un’interfaccia grafica accessibile via Wi-Fi, dedicata a operatori e ricercatori con diverse competenze.
 
 ## Requisiti Hardware
 
-- Raspberry Pi Zero 2W: Un microcomputer compatto per l'elaborazione in tempo reale.
-- Scheda HiFiBerry DAC+ ADC Pro: Per la registrazione e riproduzione audio di alta qualità.
-- Idrofoni: Sensori subacquei per la cattura dei segnali acustici.
-- Preamplificatore: Per amplificare i segnali in ingresso dagli idrofoni.
-- Custodia impermeabile: Protezione per l'hardware in ambienti subacquei.
-- Alimentazione dedicata: Per garantire un funzionamento continuo del sistema.
+- **Raspberry Pi Zero 2W**\
+Un microcomputer economico e compatto, ideale per le applicazioni embedded.
+- **Scheda HiFiBerry DAC+ ADC Pro**\
+Permette di acquisire (ADC) e riprodurre (DAC) segnali audio di alta qualità.
+- **Idrofoni**\
+Sensori subacquei per la cattura dei segnali acustici.
+- **Preamplificatore**\
+Amplifica i deboli segnali in arrivo dagli idrofoni.
+- **Custodia Impermeabile**\
+Protegge i componenti elettronici dall’ambiente subacqueo (umidità, acqua).
+- **Alimentazione Dedicata**\
+Assicura un funzionamento stabile e continuo del sistema.
+
+> Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella hardware/ del repository.
 
 ## Requisiti Software
 
-- Sistema Operativo: Raspbian OS Lite.
-- Framework ALSA: Per la gestione dell’audio.
-- Python:
-  - Numpy: Elaborazione numerica.
-  - Scipy: Analisi dei segnali.
+- Sistema Operativo: Raspbian OS Lite (o altra distribuzione compatibile con Raspberry Pi).
+- Framework ALSA: Per la gestione dell’audio (input/output).
+- Python 3:
+  - NumPy: Per l’elaborazione numerica.
+  - SciPy: Per l’analisi dei segnali.
+  - TensorFlow Lite: Per la classificazione delle tracce audio.
 
 ## Struttura repository
 
@@ -62,7 +96,7 @@ LIFE DELFI è un sistema avanzato per il monitoraggio delle sorgenti acustiche s
 
 ## Test
 
-È possibile testare il modulo di localizzazione senza la necessità di installare il SO custom.
+Sono disponibili diversi test per verificare il corretto funzionamento dei moduli di localizzazione, registrazione e analisi senza richiedere l’installazione del sistema operativo custom.
 
 ### Requisiti:
 
@@ -71,127 +105,168 @@ LIFE DELFI è un sistema avanzato per il monitoraggio delle sorgenti acustiche s
 
 ### Esempio di utilizzo
 
-Posizionarsi nella directory del progetto:
+1. Posizionarsi nella directory del progetto:
 ```bash
 cd software/Ecolocalizzazione
 ```
-Per eseguire lo script direzione.py:
+2. Eseguire lo script `direzione.py` passando un file audio in input:
 ```bash
 python3 direzione.py '<percorso_audio>'
 ```
-Se non si dispone di un file audio personalizzato, nella directory `Audio/` sono presenti file di esempio per il testing.
+Se non si dispone di un file audio personalizzato, utilizzare quelli presenti nella cartella `Audio/` (es: `0gradi.wav`):
 ```bash
 python3 direzione.py 'Audio/0gradi.wav'
 ```
 
 ### Risultati
 
-Il risultato della localizzazione verrà visualizzato direttamente nel terminale, ad esempio:
-```
+Il risultato della localizzazione sarà visualizzato nel terminale, ad esempio:
+```java
 Il suono arriva esattamente dal centro (0-3 gradi)
 ```
 
 ## Installazione
 
-Per iniziare, è necessario scaricare il file delfi.iso, che rappresenta l'immagine del sistema operativo custom, dalla cartella os/ all'interno del repository del progetto. Successivamente, si utilizza il software [Raspberry Pi Imager](https://www.raspberrypi.com/software/), uno strumento gratuito e ufficiale, per trasferire questa immagine sulla scheda SD che verrà utilizzata nel Raspberry Pi.
+Per avviare il sistema con l’immagine custom, seguire questi passaggi:
 
-La procedura si svolge in diversi passaggi. Prima di tutto, si apre il programma Raspberry Pi Imager e si seleziona il file delfi.iso come sistema operativo da scrivere. Poi si specifica la scheda SD come dispositivo di destinazione. Una volta confermate queste scelte, si avvia la scrittura dell'immagine sulla scheda. Al termine del processo, la scheda SD è pronta per essere inserita nel Raspberry Pi, consentendo così l'avvio del sistema operativo custom progettato appositamente per il progetto.
+1. **Download Immagine**\
+Scaricare il file `delfi.iso.zip` dalla cartella `os/` all’interno del repository.
+2. **Preparazione SD**\
+Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un software equivalente.
 
+    - Aprire **Raspberry Pi Imager**
+    - Selezionare delfi.iso come sistema operativo.
+    - Selezionare la SD card come destinazione.
+    - Avviare la scrittura.
+ 
+4. Avvio su Raspberry Pi\
+Inserire la SD card nel Raspberry Pi e accendere il dispositivo. Il sistema si avvierà con l’immagine personalizzata.
 ![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
-
-Questa configurazione è essenziale per il corretto funzionamento delle funzionalità del progetto, come la registrazione e l'analisi dei dati acustici.
+Questa configurazione garantisce la corretta esecuzione delle funzionalità di registrazione, analisi e trasmissione dell’audio.
 
 ## Utilizzo utente
 
-All'avvio, il sistema crea automaticamente una rete Wi-Fi denominata `AIDD`, accessibile tramite PC o smartphone. Per accedervi sarà necessario inserire la password `delfi2024`. L'interfaccia grafica è disponibile all'indirizzo:
-```
+Dopo l’avvio del Raspberry Pi con l’immagine custom, verrà creata automaticamente una rete Wi-Fi denominata AIDD, accessibile tramite PC o smartphone (password: delfi2024). Una volta connessi, aprire il browser e navigare all’indirizzo:
+```java
 http://10.0.0.1
 ```
-
-Dall'interfaccia è possibile accedere a tutte le funzionalità legate all'utilizzo del raspberry, come emissione, registrazione audio, sistema di localizzazione in tempo reale, visualizzazione dei risultati e delle registrazioni e spegnimento del dispositivo.
+Da qui, si potranno utilizzare le principali funzionalità:
+1. **Registrazione e Analisi in Tempo Reale**
+2. **Localizzazione della Sorgente Sonora**
+3. **Emissione Audio**
+4. **Visualizzazione dei Risultati e Log**
+5. **Spegnimento del Dispositivo**
 
 ![interfaccia](https://github.com/LabMACS/24.25_Marrone/blob/main/image/interfaccia.png)
 
-Le funzionalità implementate sono: 
+Di seguito, alcune delle funzionalità disponibili tramite interfaccia:
 
 ### AI Detector
 
-**Acquisizione audio**
-Il task utilizza il JACK Audio Connection Kit per interfacciarsi con l'hardware audio, garantendo una connessione stabile e di alta qualità. I dati acquisiti vengono gestiti tramite un buffer circolare, una struttura ottimizzata per la memorizzazione e l'elaborazione dei segnali in tempo reale. Ogni blocco del buffer contiene dati audio interlacciati, pronti per essere elaborati o trasmessi.
+1. **Acquisizione Audio**
+   - L’acquisizione avviene tramite `JACK Audio Connection Kit`.
+   - I dati vengono gestiti da un buffer circolare che separa i canali (sinistro e destro).
 
-**Elaborazione e Trasferimento dei Dati**
-Una volta avviato il server, i dati audio vengono trasmessi attraverso una connessione socket TCP. Un client remoto, sviluppato in Python, riceve questi dati e li decodifica in due canali separati (sinistro e destro). I segnali audio vengono poi suddivisi in blocchi temporali di 0,6 secondi per consentire una gestione più efficiente.
-Grazie a un approccio multithreading, ogni blocco viene ulteriormente suddiviso in segmenti di 0,2 secondi. Questo consente un'elaborazione ottimizzata e la generazione di spettrogrammi, ossia rappresentazioni visive del segnale audio nel dominio delle frequenze. Gli spettrogrammi vengono ridimensionati e convertiti in immagini in scala di grigi per l'integrazione con un modello di inferenza.
+2. **Elaborazione e Trasferimento**
+   - I dati audio sono inviati via socket TCP a un client Python.
+   - Il segnale viene suddiviso in blocchi di 0,6 secondi.
+   - Ogni blocco viene segmentato ulteriormente in blocchi da 0,2 secondi per l’elaborazione multithreading.
+   - Viene generata una spettrogramma per ogni blocco, convertito in scala di grigi.
 
-**Inferenza Basata su TensorFlow Lite**
-Ogni spettrogramma generato viene inviato a un modello TensorFlow Lite pre-addestrato per eseguire una classificazione. L'inferenza viene eseguita simultaneamente su tre client paralleli, garantendo un'elaborazione rapida ed efficiente. Il sistema restituisce quindi una previsione basata sull'analisi del modello, che viene inviata al client principale, dove vengono combinate effettuando una media. Se il valore medio delle previsioni è maggiore di 0,5, il sistema attiva una funzionalità avanzata di *localizzazione del suono*. La direzione calcolata viene utilizzata per emettere un segnale audio verso la posizione rilevata. Inoltre, il risultato della localizzazione viene convertito in un formato JSON e trasmesso a un secondo dispositivo tramite un protocollo `UART`.
+3. **Inferenza (TensorFlow Lite)**
+   - Ciascuno spettrogramma viene processato da un modello TFLite.
+   - L’elaborazione avviene in parallelo su tre client.
+   - Se la probabilità media di rilevazione supera 0,5, si attiva la localizzazione.
+   - La direzione calcolata viene utilizzata per emettere un suono verso la sorgente rilevata.
+   - I risultati sono inviati in formato JSON a un secondo dispositivo tramite `UART`.
 
 ### Audio Recording
 
-Questo task consente di registrare un audio della durata di 2 secondi, analizzarlo nei successivi 4 secondi e ripetere il processo in un ciclo continuo. Durante l'elaborazione, il sistema analizza i dati provenienti dai due canali di registrazione per calcolare l'orientamento della sorgente acustica principale. Questo avviene tramite una cross-correlazione dei rispettivi spettrogrammi, che permette di determinare il Time Difference of Arrival (TDOA), ovvero il ritardo temporale tra i segnali dei due canali.
+- Registra 2 secondi di audio, elabora per 4 secondi, poi ripete il ciclo.
+- Analizza i segnali di entrambi i canali per ricavare l’orientamento della sorgente usando la cross-correlazione dei loro spettrogrammi.
+- Stima il TDOA (Time Difference of Arrival) per individuare la direzione del suono.
 
 ### Audio Output
 
-Questa funzionalità consente di emettere un audio della durata di 30 secondi, denominato `orca_finale.wav`, che simula il verso di un'orca. Il sistema di emissione è di tipo stereo e viene gestito direttamente da un dispositivo Raspberry. Sebbene il suono venga trasmesso da entrambi i canali di emissione, l'integrazione di due relè consente di controllare i canali in modo indipendente o simultaneo, a seconda delle esigenze operative.
+- Emette un audio di 30 secondi denominato orca_finale.wav, che simula il verso di un’orca.
+- L’emissione avviene in stereo, ma due relè permettono di controllare i canali in modo indipendente.
+- Utile per studi comportamentali su animali marini, simulando la presenza di predatori.
 
 ### Data Archive
 
-Questa funzionalità consente di visualizzare tutti i file audio utilizzati durante l'elaborazione, organizzandoli in due sezioni distinte:
-1. Sezione di Registrazione: dedicata ai file audio acquisiti dal sistema di registrazione ed include un file di testo associato che registra la direzione della sorgente acustica calcolata per ciascun file audio presente.
-2. Sottosezione di Detection: dedicata ai file elaborati dal sistema di rilevamento ed include un file di testo associato che specifica la validità della rilevazione effettuata per ogni file audio.
+Organizza e visualizza i file audio in due aree:
+
+1. **Sezione di Registrazione**
+   - Elenco dei file .wav acquisiti.
+   - File di testo associato che registra la direzione acustica calcolata.
+
+2. **Sottosezione di Detection**
+   - Contiene i file elaborati dal sistema di rilevamento.
+   - File di testo che specifica la validità della rilevazione per ogni traccia audio.
 
 ## Utilizzo utente esperto
 
-All'avvio del sistema una volta connessi alla Wi-Fi `AIDD`, è possibile accedere al raspbberry tramite `ssh` con il seguente comando:
-```bash
-ssh pi@10.0.0.1
-```
-La password da inserire sarà `raspberry`. Una volta fatto ciò saremo all'interno del raspberry dove sarà possibile visualizzare e modificare i file relativi a tutte le funzionalità del sistema.
-Anche da qui sarà possibile avviare le varie funzionalità del sosftware. Bisogna prima di tutto recarsi all'interno della cartella `cgi-bin` dove sono presenti tutti gli script che vengono eseguite dietro l'interfaccia.
-```bash
-cd /var/www/cgi-bin
-```
-All'interno di questa cartella troveremo tutte le funzionalità dell'applicativo. Per eseguire una di queste funzionalità:
-```bash
-./<nome_funzione>
-```
+Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
 
-Per la modifica degli script ci sono 2 modi principali.
-- Tramite il comando `sudo nano` è possibile andare a modificare il codice di uno script direttamente all'interno del terminale. Esempio:
-```bash
-sudo nano /var/www/cgi-bin/<nome_funzione>
-```
-- Tramite il comando `scp` invece è possibile andare ad inserire o sovrascrivere uno script all'interno di una specifica cartella. Questo comando va eseguito sul proprio pc e non all'interno del raspberry, ma bisogna essere comunque connessi alla Wi-Fi `AIDD`. Esempio:
-```bash
-scp '<percorso_script_locale>' pi@10.0.0.1:'<percorso_script_da_sovrascrivere>'
-```
+1. **Connessione SSH**
 
-### Risultati
+   Una volta connessi alla rete AIDD, aprire il terminale e digitare:
+    ```bash
+    ssh pi@10.0.0.1
+    ```
+    
+   > Password: `raspberry`.
 
-I risultati si trovano all'interno della cartella `/home/pi/data`.
-Per quanto riguarda i log vengono salvati in formato `.log` sia per il task di `Audio Recording` sia per il task di `AI Detector`.
-Per quanto riguarda invece i file audio vengono salvati nel formato `.wav`. Quelli relativi al task `Audio Recording` sono salvati all'interno della cartella `/home/pi/data` mentre quelli relativi al task `AI Detector` sono salvati dentro la cartella `/home/pi/data/Detections`.
-Per la visualizzazione dei risultati, questa avviene tramite il comando `sudo nano` che consente di visualizzare il contenuto di un file. Esempio:
-```bash
-sudo nano /home/pi/data/direzione.log
-```
-Un metodo alternativo che consente la visualizzazione in tempo reale dei risultati è con l'utilizzo di un secondo dispositivo tramite comunicazione `UART`. Procediemnto:
-1. Effettuare i collegamenti previsti per la comunicazione `UART`.
-2. Installare `python3` sul dispositivo con il comando:
-```bash
-sudo apt update
-sudo apt upgrade
-sudo apt install python3 python3-pip
-```
-Per la verifica dell'installazione eseguire il comando:
-```bash
-python3 -V
-```
-3. Copiare lo script `UART.py` all'interno del dispositivo, posizionarsi all'interno della cartella ed eseguirlo:
-```bash
-python3 UART.py
-```
-In questo modo ogni volta che un risultato sarà disponibile verrà inviato tramite comunicazione `UART` al secondo dispositivo e visualizzato in formato `json`.
+2. **Avvio e Modifica Script**
+
+    - Gli script che gestiscono l’interfaccia si trovano in `/var/www/cgi-bin`:
+      ```bash
+      cd /var/www/cgi-bin
+      ```
+    
+    - Per eseguire uno script manualmente:
+      ```bash
+      ./<nome_script>
+      ```
+      
+    - Per modificare uno script direttamente da terminale:
+      ```bash
+      sudo nano /var/www/cgi-bin/<nome_script>
+      ```
+      
+    - Per caricare uno script dal PC locale al Raspberry, usare `scp` (da PC locale):
+      ```bash
+      scp '<percorso_script_locale>' pi@10.0.0.1:'<percorso_script_da_sovrascrivere>'
+      ```
+
+3. **Risultati e Log**
+    - Log e file audio vengono salvati in `/home/pi/data`.
+    - I task `Audio Recording` e `AI Detector` producono log in formato `.log` e audio in `.wav`.
+    - I file del `AI Detector` sono in `/home/pi/data/Detections`
+
+4. **Visualizzazione Risultati**
+
+    - Si può usare sudo nano per leggere un file di log:
+        ```bash
+        sudo nano /home/pi/data/direzione.log
+        ```
+      
+    - In alternativa, è possibile ricevere i risultati in *tempo reale* su un secondo dispositivo via `UART`.
+        1. Collegare i dispositivi via UART.
+         
+        2. Installare python3 sul secondo dispositivo:
+            ```bash
+            sudo apt update
+            sudo apt upgrade
+            sudo apt install python3 python3-pip
+            ```
+
+        3. Avviare lo script `UART.py` sul dispositivo secondario:
+            ```bash
+            python3 UART.py
+            ```
+
+   In questo modo, ogni nuovo risultato verrà trasmesso in formato JSON tramite la porta seriale.
 
 ## Contributors
 
