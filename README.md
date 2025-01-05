@@ -53,7 +53,7 @@ Protegge i componenti elettronici dall’ambiente subacqueo (umidità, acqua).
 - **Alimentazione Dedicata**\
 Assicura un funzionamento stabile e continuo del sistema.
 
-> Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella hardware/ del repository.
+> Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella `docs/` del repository nel docuemnto `documentazione.pdf`.
 
 ## Requisiti Software
 
@@ -82,9 +82,6 @@ Assicura un funzionamento stabile e continuo del sistema.
 ├── image/
 │   ├── imager.pdf                  # Raspberry Pi Imager
 │   ├── interfaccia.pdf             # Interfaccia grafica
-├── hardware/
-│   ├── schemi/                     # Schemi elettronici e PCB
-│   ├── idrofoni/                   # Specifiche tecniche sugli idrofoni
 ├── software/
 │   ├── cgi-bin/                    # Script Bash per il controllo del sistema
 │   ├── Ecolocalizzazione/          # Modulo per il rilevamento sonoro
