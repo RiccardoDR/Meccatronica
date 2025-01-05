@@ -74,7 +74,11 @@ Assicura un funzionamento stabile e continuo del sistema.
 │   ├── Deliverable4.pdf            # Deliverable 4
 │   ├── Presentazione.pptx          # Presentazione del progetto
 │   ├── Req_GANTT.pptx              # Requisiti e GANTT
-│   ├── manuale_utente.pdf          # Manuale per l'utente finale
+│   ├── manuale_utente.pdf          # Manuale per l'utente
+│   ├── manuale_operatore.pdf       # Manuale per l'utente operatore
+│   ├── manuale_sviluppatore.pdf    # Manuale per l'utente sviluppatore
+│   ├── documentazione.pdf          # Documentazione
+│   ├── stato_dell_arte.pdf         # Relazione sullo stato dell'arte
 ├── image/
 │   ├── imager.pdf                  # Raspberry Pi Imager
 │   ├── interfaccia.pdf             # Interfaccia grafica
@@ -90,10 +94,6 @@ Assicura un funzionamento stabile e continuo del sistema.
 │       ├── direzione.py            # Script per la localizzazione della sorgente
 │   ├── jack-ring-socket-server/    # Server per la registrazione audio stereo
 │   ├── V_TFLite/                   # Algoritmi di elaborazione del segnale
-├── test/
-│   ├── tc1/                        # Test di campionamento
-│   ├── tc2/                        # Test di localizzazione
-│   ├── tc3/                        # Test di impermeabilità
 └── README.md                       # Documentazione del progetto
 ```
 
