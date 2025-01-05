@@ -82,8 +82,6 @@ Assicura un funzionamento stabile e continuo del sistema.
 ├── image/
 │   ├── imager.pdf                  # Raspberry Pi Imager
 │   ├── interfaccia.pdf             # Interfaccia grafica
-├── os/
-│   ├── delfi.iso.zip               # Immagine compressa del sistema operativo custom
 ├── hardware/
 │   ├── schemi/                     # Schemi elettronici e PCB
 │   ├── idrofoni/                   # Specifiche tecniche sugli idrofoni
@@ -94,6 +92,7 @@ Assicura un funzionamento stabile e continuo del sistema.
 │       ├── direzione.py            # Script per la localizzazione della sorgente
 │   ├── jack-ring-socket-server/    # Server per la registrazione audio stereo
 │   ├── V_TFLite/                   # Algoritmi di elaborazione del segnale
+├── delfi.iso.zip                   # Immagine compressa del sistema operativo custom
 └── README.md                       # Documentazione del progetto
 ```
 
@@ -135,7 +134,7 @@ Il suono arriva esattamente dal centro (0-3 gradi)
 Per avviare il sistema con l’immagine custom, seguire questi passaggi:
 
 1. **Download Immagine**\
-Scaricare il file `delfi.iso.zip` dalla cartella `os/` all’interno del repository.
+Scaricare il file `delfi.iso.zip` all’interno del repository.
 2. **Preparazione SD**\
 Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un software equivalente.
 
