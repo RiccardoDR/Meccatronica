@@ -7,62 +7,113 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
 ## Indice
 
 1. [Che cos'è LIFE DELFI](#che-cosè-life-delfi)
-2. [Caratteristiche Principali](#caratteristiche-principali)
-3. [Requisiti Hardware](#requisiti-hardware)
-4. [Requisiti Software](#requisiti-software)
-5. [Struttura Repository](#struttura-repository)
+2. [Requisiti Hardware](#requisiti-hardware)
+3. [Requisiti Software](#requisiti-software)
+4. [Struttura Repository](#struttura-repository)
+5. [Installazione](#installazione)
 6. [Test](#test)
-7. [Installazione](#installazione)
-8. [Utilizzo Utente](#utilizzo-utente)
+7. [Utilizzo Utente](#utilizzo-utente)
    - [AI Detector](#ai-detector)
    - [Audio Recording](#audio-recording)
    - [Audio Output](#audio-output)
    - [Data Archive](#data-archive)
-9. [Utilizzo Utente Esperto](#utilizzo-utente-esperto)
-10. [Contributors](#contributors)
+8. [Utilizzo Utente Esperto](#utilizzo-utente-esperto)
+9. [Contributors](#contributors)
 
 ## Che cos'è LIFE DELFI
 
-LIFE DELFI nasce dall’esigenza di monitorare le attività acustiche marine, con particolare attenzione ai delfini. Il progetto integra componenti hardware a basso costo e algoritmi di elaborazione del segnale, permettendo:
-- L’identificazione e la localizzazione di sorgenti sonore sottomarine (per esempio, i suoni emessi dai delfini).
-- L’esecuzione di strategie di response (come l’emissione di suoni di predatori) per studiare comportamenti e interazioni.
+Il progetto Life DELFI, cofinanziato dal Programma Life dell’Unione Europea, affronta la crescente problematica delle interazioni tra delfini e pesca professionale, con l’obiettivo di ridurre catture accidentali e conflitti tra pescatori e cetacei. In questo ambito, il nostro lavoro ruota attorno alla concezione e realizzazione di DELFi, un sistema innovativo che unisce ricerca scientifica, tecnologie avanzate e sostenibilità economica, promuovendo una convivenza armoniosa tra la conservazione marina e l’industria della pesca.
 
-## Caratteristiche Principali
+### Architettura e Funzionamento
+DELFI si basa su idrofoni collegati a un Raspberry Pi Zero 2W, i quali consentono di raccogliere ed elaborare in tempo reale i segnali acustici subacquei. Un algoritmo di calcolo del TDOA (Time Difference of Arrival) determina l’orientamento della sorgente sonora, permettendo di emettere un suono nella direzione individuata. L’hardware è integrato nella “testa” di un pesce martello robotico, costituita da un tubo di alluminio concavo di circa 15 x 40 cm.
 
-1. **Localizzazione**\
-Identificazione di sorgenti sonore subacquee grazie all’analisi della Differenza Temporale di Arrivo (TDOA), stima direzione di arrivo di un segnale sonoro.
-3. **Classificazione Sonora**\
-Gli algoritmi di Machine Learning (in particolare reti neurali e modelli TensorFlow Lite) identificano i suoni di delfini tra altri segnali sottomarini.
-4. **Risposta Comportamentale**\
-Integra la possibilità di emettere suoni di predatori (ad esempio, orche) per comprendere reazioni e comportamenti dei cetacei.
-5. **Interfaccia User-Friendly**\
-Include un’interfaccia grafica accessibile via Wi-Fi, dedicata a operatori e ricercatori con diverse competenze.
+![disp](https://github.com/LabMACS/24.25_Marrone/blob/main/image/dispositivo.jpg)
+
+### Caratteristiche Principali
+- **Localizzazione**\
+DELFi sfrutta il TDOA per identificare la posizione e la direzione d’arrivo dei suoni prodotti, in particolare quelli emessi dal delfino tursiope.
+- **Classificazione Sonora**\
+Un sistema basato su Machine Learning (reti neurali e modelli TensorFlow Lite) riconosce i segnali acustici dei delfini da altre fonti sottomarine.
+- **Risposta Comportamentale**\
+Il dispositivo può emettere suoni di possibili predatori (ad esempio, orche) per studiare la reazione e i comportamenti dei cetacei.
+- **Interfaccia User-Friendly**\
+Un’interfaccia grafica accessibile via Wi-Fi semplifica il lavoro di operatori e ricercatori con competenze diverse.
+
+Grazie a queste funzionalità, DELFi non solo offre un approccio tecnologico avanzato ed economico alla protezione dei delfini (riducendo le catture accidentali e salvaguardando l’attrezzatura da pesca), ma risulta anche perfettamente in linea con gli obiettivi di Life DELFI, contribuendo a modelli di gestione sostenibili che tutelino sia le popolazioni di delfini sia gli interessi dei pescatori.
 
 ## Requisiti Hardware
 
-- **Raspberry Pi Zero 2W**\
-Un microcomputer economico e compatto, ideale per le applicazioni embedded.
-- **Scheda HiFiBerry DAC+ ADC Pro**\
-Permette di acquisire (ADC) e riprodurre (DAC) segnali audio di alta qualità.
-- **Idrofoni**\
-Sensori subacquei per la cattura dei segnali acustici.
-- **Preamplificatore**\
-Amplifica i deboli segnali in arrivo dagli idrofoni.
-- **Custodia Impermeabile**\
-Protegge i componenti elettronici dall’ambiente subacqueo (umidità, acqua).
-- **Alimentazione Dedicata**\
-Assicura un funzionamento stabile e continuo del sistema.
+Di seguito sono elencati i componenti hardware necessari per la realizzazione del sistema:
 
-> Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella `docs/` del repository nel docuemnto `documentazione.pdf`.
+- **Raspberry Pi Zero 2W**
+   - Processore: ARM quad-core a 64 bit (1 GHz)
+   - RAM: 512 MB SDRAM
+   - Connettività: LAN wireless 802.11 b/g/n 2,4 GHz e Bluetooth 4.2 (BLE)
+   - Porte: 1 porta micro-HDMI e 2 micro-USB
+   - GPIO: 40 pin disponibili per l’espansione (alimentazione e segnali di controllo)
+
+- **HiFiBerry DAC+ ADC Pro**
+   - Interfaccia: connessione diretta al connettore GPIO del Raspberry Pi
+   - Alimentazione: sfrutta direttamente l’alimentazione fornita dal Raspberry Pi
+   - Caratteristiche audio:
+      - ADC 192 kHz/24 bit su due canali di ingresso
+      - Preamplificatore con guadagno di 40 dB integrato
+
+- **Preamplificatore**
+   - Stadi di amplificazione:
+      1. Amplificatore di tensione a guadagno unitario
+      2. Filtro passa alto (Fc = 723 Hz) con guadagno di 10
+      3. Stadio con guadagno variabile fino a 10 (mediante potenziometro)
+   - Guadagno totale: fino a 100 dB
+   - Alimentazione: 3 V con terra virtuale (VCC/2) per supportare l’alimentazione a binario singolo
+
+- **Dischi Piezoelettrici (Idrofoni)**
+   - Tipologia: dischi monofacciali da 27 mm
+   - Configurazione: due canali stereo, ciascuno composto da due dischi disposti perpendicolarmente all’interno di un contenitore di plastica
+   - Guadagno aggiuntivo: circuito preamplificatore SMD dedicato (circa 30 dB)
+
+- **Sistema di Emissione Sonora**
+   - Convertitore DC-DC Step-Up:
+      - Aumenta la tensione da 5 V (power bank) a 12 V per l’alimentazione dell’amplificatore audio
+   - Amplificatore Audio (TDA2030A):
+      - Potenza in uscita: 15 W
+      - Alimentazione: 12 V DC (forniti dal convertitore Step-Up)
+   - Controllo Emissione: gestito direttamente dal Raspberry Pi Zero 2W tramite due relè indipendenti
+   - Segnale Audio di Ingresso: fornito dal DAC dell’HiFiBerry
+
+- **Assembly Board (PCB)**
+   - Struttura portante per il posizionamento ottimale di tutti i componenti (Raspberry Pi, HiFiBerry, preamplificatori, relè, ecc.)
+   - Connettori:
+      - Doppio connettore a 40 pin per collegare il Raspberry Pi all’HiFiBerry
+      - 4 porte GPIO e 2 connessioni I2C aggiuntive
+      - Pin di alimentazione 5 V e GND dal Raspberry Pi Zero 2W (impiegati anche per il modulo relè)
+   - Controllo Relè: il pin 11 (GPIO17) del Raspberry Pi Zero 2W abilita o disabilita i due relè
+
+![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/hardware.jpg)
+
+Questi componenti, opportunamente integrati, costituiscono l’intero sistema di acquisizione ed emissione audio basato su Raspberry Pi Zero 2W e HiFiBerry. L’assembly board facilita la connessione e la disposizione fisica di tutte le parti. 
+
+> Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella `docs/` del repository nel documento `documentazione.pdf`.
 
 ## Requisiti Software
 
-- Sistema Operativo: Raspbian OS Lite (o altra distribuzione compatibile con Raspberry Pi).
-- Framework ALSA: Per la gestione dell’audio (input/output).
-- Python 3:
-  - NumPy: Per l’elaborazione numerica.
-  - SciPy: Per l’analisi dei segnali.
-  - TensorFlow Lite: Per la classificazione delle tracce audio.
+- **Sistema Operativo**
+   - [Raspberry Pi OS Lite (32-bit)](#https://www.raspberrypi.com/software/operating-systems/#raspberry-pi-os-legacy)
+      - Consigliato per l’ambiente embedded su Raspberry Pi, ottimizzato per consumi e risorse ridotte.
+- **Librerie Audio**
+   - ALSA (Advanced Linux Sound Architecture) come libreria principale per la gestione di ingressi/uscite audio.
+   - Jack Audio Connection Kit (opzionale) se si vuole sfruttare un server di connessione audio avanzato.
+- **Python**
+   - Python 3 (versione ≥ 3.7): consigliato l’utilizzo di ambienti virtuali (venv) per isolare le dipendenze.
+   - Librerie:
+      - numpy, scipy per l’elaborazione numerica e di segnale.
+      - tensorflow-lite per l’inferenza dei modelli di Machine Learning.
+      - Altre librerie di supporto (es. pyserial per la comunicazione UART).
+- **Compilatori e Tool di Build (per Componenti C)**
+   - gcc: compilatore C indispensabile per eventuali moduli o estensioni scritti in C.
+   - make: gestore di build per progetti con Makefile.
+ 
+> Nota: Per maggiori dettagli relativi all’installazione e all'utilizzo fare riferimento al `manuale_sviluppatore.pdf` disponibile nella cartella `docs/` del repository.
 
 ## Struttura repository
 
@@ -92,6 +143,27 @@ Assicura un funzionamento stabile e continuo del sistema.
 ├── delfi.iso.zip                   # Immagine compressa del sistema operativo custom
 └── README.md                       # Documentazione del progetto
 ```
+
+## Installazione
+
+Per avviare il sistema con l’immagine custom, seguire questi passaggi:
+
+1. **Download Immagine**\
+Scaricare il file `delfi.iso.zip` all’interno del repository.
+2. **Preparazione SD**\
+Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un software equivalente.
+
+    - Aprire **Raspberry Pi Imager**
+    - Selezionare delfi.iso come sistema operativo.
+    - Selezionare la SD card come destinazione.
+    - Avviare la scrittura.
+ 
+4. Avvio su Raspberry Pi\
+Inserire la SD card nel Raspberry Pi e accendere il dispositivo. Il sistema si avvierà con l’immagine personalizzata.
+
+![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
+
+Questa configurazione garantisce la corretta esecuzione delle funzionalità di registrazione, analisi e trasmissione dell’audio.
 
 ## Test
 
@@ -125,27 +197,6 @@ Il risultato della localizzazione sarà visualizzato nel terminale, ad esempio:
 ```java
 Il suono arriva esattamente dal centro (0-3 gradi)
 ```
-
-## Installazione
-
-Per avviare il sistema con l’immagine custom, seguire questi passaggi:
-
-1. **Download Immagine**\
-Scaricare il file `delfi.iso.zip` all’interno del repository.
-2. **Preparazione SD**\
-Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un software equivalente.
-
-    - Aprire **Raspberry Pi Imager**
-    - Selezionare delfi.iso come sistema operativo.
-    - Selezionare la SD card come destinazione.
-    - Avviare la scrittura.
- 
-4. Avvio su Raspberry Pi\
-Inserire la SD card nel Raspberry Pi e accendere il dispositivo. Il sistema si avvierà con l’immagine personalizzata.
-
-![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
-
-Questa configurazione garantisce la corretta esecuzione delle funzionalità di registrazione, analisi e trasmissione dell’audio.
 
 ## Utilizzo utente
 
