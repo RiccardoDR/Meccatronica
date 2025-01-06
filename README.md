@@ -167,7 +167,7 @@ Questa configurazione garantisce la corretta esecuzione delle funzionalità di r
 
 ## Test
 
-Sono disponibili diversi test per verificare il corretto funzionamento dei moduli di localizzazione, registrazione e analisi senza richiedere l’installazione del sistema operativo custom.
+Sono disponibili diversi test per verificare il corretto funzionamento dei moduli di localizzazione e registrazione senza richiedere l’installazione del sistema operativo custom.
 
 ### Requisiti:
 
@@ -186,7 +186,7 @@ Sono disponibili diversi test per verificare il corretto funzionamento dei modul
    python3 direzione.py '<percorso_audio>'
    ```
    
-Se non si dispone di un file audio personalizzato, utilizzare quelli presenti nella cartella `Audio/` (es: `0gradi.wav`):
+   Se non si dispone di un file audio personalizzato, utilizzare quelli presenti nella cartella `Audio/` (es: `0gradi.wav`):
    ```bash
    python3 direzione.py 'Audio/0gradi.wav'
    ```
@@ -296,11 +296,11 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
 3. **Risultati e Log**
     - Log e file audio vengono salvati in `/home/pi/data`.
     - I task `Audio Recording` e `AI Detector` producono log in formato `.log` e audio in `.wav`.
-    - I file del `AI Detector` sono in `/home/pi/data/Detections`
+    - I file del modulo `AI Detector` sono in `/home/pi/data/Detections`
 
 4. **Visualizzazione Risultati**
 
-    - Si può usare sudo nano per leggere un file di log:
+    - Si può usare `sudo nano` per leggere un file di log:
         ```bash
         sudo nano /home/pi/data/direzione.log
         ```
