@@ -89,7 +89,7 @@ Di seguito sono elencati i componenti hardware necessari per la realizzazione de
       - Pin di alimentazione 5 V e GND dal Raspberry Pi Zero 2W (impiegati anche per il modulo relè)
    - Controllo Relè: il pin 11 (GPIO17) del Raspberry Pi Zero 2W abilita o disabilita i due relè
 
-![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/hardware.jpg)
+![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/rasp.png)
 
 Questi componenti, opportunamente integrati, costituiscono l’intero sistema di acquisizione ed emissione audio basato su Raspberry Pi Zero 2W e HiFiBerry. L’assembly board facilita la connessione e la disposizione fisica di tutte le parti. 
 
