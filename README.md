@@ -125,14 +125,16 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 │   ├── Deliverable4.pdf            # Deliverable 4
 │   ├── Presentazione.pptx          # Presentazione del progetto
 │   ├── Req_GANTT.pptx              # Requisiti e GANTT
-│   ├── manuale_utente.pdf          # Manuale per l'utente
-│   ├── manuale_operatore.pdf       # Manuale per l'utente operatore
-│   ├── manuale_sviluppatore.pdf    # Manuale per l'utente sviluppatore
+│   ├── manuale_utente.docx          # Manuale per l'utente
+│   ├── manuale_operatore.docx       # Manuale per l'utente operatore
+│   ├── manuale_sviluppatore.docx    # Manuale per l'utente sviluppatore
 │   ├── documentazione.pdf          # Documentazione
 │   ├── stato_dell_arte.pdf         # Relazione sullo stato dell'arte
 ├── image/
-│   ├── imager.pdf                  # Raspberry Pi Imager
-│   ├── interfaccia.pdf             # Interfaccia grafica
+│   ├── imager.png                  # Raspberry Pi Imager
+│   ├── interfaccia.png             # Interfaccia grafica
+│   ├── dispositivo.jpg             # Interfaccia grafica
+│   ├── rasp.png             # Interfaccia grafica
 ├── software/
 │   ├── cgi-bin/                    # Script Bash per il controllo del sistema
 │   ├── Ecolocalizzazione/          # Modulo per il rilevamento sonoro
