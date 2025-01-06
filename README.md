@@ -167,7 +167,7 @@ Questa configurazione garantisce la corretta esecuzione delle funzionalità di r
 
 ## Test
 
-Sono disponibili diversi test per verificare il corretto funzionamento dei moduli di localizzazione e registrazione senza richiedere l’installazione del sistema operativo custom.
+Sono disponibili diversi test per verificare il corretto funzionamento del modulo di localizzazione senza richiedere l’installazione del sistema operativo custom.
 
 ### Requisiti:
 
