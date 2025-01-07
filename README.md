@@ -28,7 +28,10 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
    - [:file_folder: Data Archive](#data-archive)
    - [:computer: Esempio d'utilizzo](#esempio-utilizzo)
 8. [:wrench: Utilizzo Utente Esperto](#utilizzo-utente-esperto)
-9. [:handshake: Contributors](#contributors)
+9. [:clipboard: Gantt](#gantt)
+10. [:clipboard: TC/TP](#tc)
+11. [🎯 KPI](#kpi)
+12. [:handshake: Contributors](#contributors)
 
 <h2 id="che-cose-life-delfi">:dolphin: Che cos'è LIFE DELFI</h2>
 
@@ -350,6 +353,135 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
             ```
 
    In questo modo, ogni nuovo risultato verrà trasmesso in formato JSON tramite la porta seriale.
+
+<h2 id="gantt">📊 Gantt</h2>
+
+![gantt](https://github.com/LabMACS/24.25_Marrone/blob/main/image/gantt.png)
+
+Il Diagramma di Gantt è stato utilizzato come punto di riferimento per l'intera durata del progetto, consentendo una gestione efficace delle attività e dei tempi di consegna.
+  - Data di inizio progetto: Lunedì 14/01/2024
+  - Consegna finale: Mercoledì 18/12/2024 (coincidente con la presentazione della demo).
+
+Durante il progetto, la programmazione è stata rispettata senza particolari ritardi, fatta eccezione per il Deliverable D3 (impermeabilità del tubo), la cui consegna è stata posticipata a causa di ritardi del fornitore.
+
+<h2 id="tc">:clipboard: TC/TP</h2>
+
+I seguenti test case valutano se il progetto soddisfa i requisiti e i KPI specificati, verificando il corretto funzionamento dei vari aspetti del sistema. Per ogni test, sono presentati la procedura, i criteri di accettazione e i risultati.
+
+<div align="center">
+
+| ID       | Test da effettuare           | Componenti da testare                                             |
+|----------|------------------------------|-------------------------------------------------------------------|
+| 🟦 TC_1.1   | 🎯 Accuratezza campionamento | Segnale acquisito                                                |
+| 🟦 TC_1.2   | 🔇 Riduzione rumore          | Segnale acquisito                                                |
+| 🟩 TC_2.1   | 📏 Precisione distanza       | Codice                                                           |
+| 🟩 TC_2.2   | 📐 Precisione angolo         | Codice                                                           |
+| 🟨 TC_3.1   | 💧 Impermeabilità            | Sistema completo (IP68)                                          |
+| 🟨 TC_3.2   | ⚡ Stabilità elettronica     | Idrofoni<br> Preamplificatore<br> RPi Zero 2W<br> HiFiBerry DAC+ADC Pro<br> Powerbank |
+
+</div>
+
+- 🟦 TC1.1: Accuratezza campionamento
+    - Obiettivo: Verificare la frequenza e la qualità del segnale rilevato.
+    - Test Procedure (TP):
+        1. Avviare la registrazione.
+        2. Riprodurre un segnale di test tra 10 kHz e 90 kHz.
+        3. Arrestare la registrazione.
+        4. Confrontare il segnale acquisito con il segnale originale.
+    - Criteri di accettazione: Il segnale acquisito deve riportare la stessa frequenza del segnale originale.
+    - Risultati: ✅ OK
+
+- 🟦 TC1.2: Riduzione rumore
+    - Obiettivo: Verificare il corretto isolamento del segnale attraverso il filtraggio e l'analisi SNR.
+    - Test Procedure (TP):
+        1. Applicare un filtro passa-alto con una frequenza di taglio di 2 kHz per eliminare il rumore a bassa frequenza.
+        2. Calcolare l'SNR del segnale acquisito su una finestra di 2 ms.
+    - Criteri di accettazione: SNR > 5.25; isolamento segnali nell'intervallo 2 kHz - 96 kHz.
+    - Risultati: ✅ OK
+
+- 🟩 TC2.1: Precisione distanza
+    - Obiettivo: Misurare la differenza media tra la distanza calcolata e reale con una sorgente sonora.
+    - Test Procedure (TP):
+        1. Posizionare una sorgente sonora a una distanza nota (es. 5 m) rispetto agli idrofoni.
+        2. Emettere un segnale sonoro.
+        3. Registrare la distanza calcolata dal sistema.
+        4. Ripetere il processo per distanze diverse (es. 10 m e 15 m).
+        5. Calcolare la differenza media tra le distanze reali e quelle calcolate.
+    - Criteri di accettazione: La differenza media deve essere < 10% della distanza reale.
+    - Risultati: ❌ KO (Non è stato possibile calcolare la distanza).
+
+- 🟩 TC2.2: Precisione angolo
+    - Obiettivo: Determinare l'angolo di arrivo del suono da una sorgente.
+    - Test Procedure (TP):
+      1. Posizionare la sorgente sonora a 0° rispetto agli idrofoni.
+      2. Emettere un segnale sonoro.
+      3. Registrare l'angolo calcolato dal sistema.
+      4. Ripetere il test per altre angolazioni (es. 45°, 90°, 135°, 180°).
+      5. Calcolare la differenza media tra l'angolo reale e quello calcolato.
+    - Criteri di accettazione: Errore angolare < 10% rispetto alla posizione reale.
+    - Risultati: ✅ OK
+
+- 🟨 TC3.1: Impermeabilità
+    - Obiettivo: Testare l’impermeabilità del dispositivo secondo lo standard IP68.
+    - Test Procedure (TP):
+      1. Posizionare il dispositivo sigillato in un acquario a una profondità di 0,2 metri per 60 minuti.
+      2. Immergere il dispositivo a 1 metro di profondità in una piscina per 60 minuti.
+      3. Rimuovere il dispositivo, aprirlo e verificare visivamente l'interno per segni di umidità.
+      4. Testare il funzionamento dei componenti elettronici (Raspberry Pi, HiFiBerry, idrofoni, ecc.).
+    - Criteri di accettazione: Nessuna infiltrazione d'acqua; piena funzionalità durante e dopo il test.
+    - Risultati: ✅ OK
+
+- 🟨 TC3.2: Stabilità elettronica
+    - Obiettivo: Verificare la stabilità operativa del sistema per almeno 6 ore.
+    - Test Procedure (TP):
+      1. Collegare e accendere tutti i componenti del sistema.
+      2. Monitorare il sistema per 6 ore, verificando che non ci siano malfunzionamenti o interruzioni.
+    - Criteri di accettazione: Operatività stabile per 6 ore senza interruzioni.
+    - Risultati: ✅ OK
+
+<h2 id="kpi">🎯 KPI</h2>
+
+Durante la pianificazione del progetto, sono stati definiti dei KPI (Key Performance Indicator) per garantire il successo del sistema. Tutti i KPI sono stati convalidati, anche se alcuni hanno richiesto più tempo a causa del ritardo nell'arrivo di alcuni materiali.
+
+| **KPI** | **Descrizione**                                                                                      | **Metrica**                                   | **Soglia**                      | **Risultato** |
+|---------|------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------------------------------|---------------|
+| **1.1** | Accuratezza e qualità del campionamento del segnale acustico                                         | Frequenza di campionamento                    | 192 kHz                          | ✅ OK         |
+| **1.2** | Capacità di riduzione del rumore del segnale                                                         | Isolare le frequenze di interesse             | Frequenze di interesse (2 kHz - 96 kHz) | ✅ OK         |
+| **2.1** | Differenza media tra la distanza calcolata e la distanza reale delle sorgenti sonore                 | Mantenere questa differenza entro un limite   | Minore del 10%                   | ❌ KO         |
+| **2.2** | Accuratezza della determinazione dell'angolo di arrivo del suono                                     | Mantenere una accuratezza entro un limite     | Minore del 10%                   | ✅ OK         |
+| **3.1** | Resistenza all'Acqua del Contenitore                                                                 | L'involucro deve rispettare lo standard IP68  | IP68                             | ✅ OK         |
+| **3.2** | Durata della batteria in funzionamento continuo                                                      | Il sistema deve funzionare per almeno tot ore | Maggiore di 6 ore                | ✅ OK         |
+
+
+<h3>📡 Campionamento del segnale</h3>
+
+KPI 1.1: Accuratezza e qualità del campionamento del segnale acustico
+  - 📖 Descrizione: Misura l’efficacia del sistema nella conversione del segnale analogico in digitale, assicurando una rappresentazione precisa e di alta qualità.
+  - 🎯 Target: Frequenza di campionamento di 192 kHz.
+
+KPI 1.2: Capacità di riduzione del rumore
+  - 📖 Descrizione: Valuta l'efficacia del sistema nel ridurre il rumore ambientale e isolare le frequenze di interesse per garantire una qualità ottimale.
+  - 🎯 Target: Isolamento delle frequenze tra 2 kHz - 96 kHz.
+
+<h3>🎯 Precisione nell’ecolocalizzazione</h3>
+
+KPI 2.1: Accuratezza nella determinazione della distanza
+  - 📖 Descrizione: Misura la precisione con cui il sistema calcola la distanza delle sorgenti sonore rispetto a quella reale.
+  - 🎯 Target: Differenza massima inferiore al 10% della distanza reale.
+
+KPI 2.2: Accuratezza della determinazione dell'angolo
+  - 📖 Descrizione: Valuta la precisione nella determinazione dell'angolo di arrivo del suono rispetto alla posizione reale.
+  - 🎯 Target: Accuratezza entro il 10% dell'angolo reale.
+
+<h3>💧 Resistenza e stabilità</h3>
+
+KPI 3.1: Resistenza all'acqua del contenitore
+  - 📖 Descrizione: Il contenitore del dispositivo deve essere impermeabile, proteggendo i componenti interni da infiltrazioni di liquido.
+  - 🎯 Target: Standard di protezione IP68 (impermeabilità alla polvere e all'acqua).
+
+KPI 3.2: Stabilità elettronica e durata della batteria
+  - 📖 Descrizione: Il sistema deve operare stabilmente senza malfunzionamenti o interruzioni per un lungo periodo.
+  - 🎯 Target: Funzionamento continuo per almeno 6 ore in laboratorio.
 
 <h2 id="contributors">:handshake: Contributors</h2>
 
