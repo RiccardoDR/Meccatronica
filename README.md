@@ -9,7 +9,9 @@
   <img src="https://img.shields.io/badge/Made%20with-C-00599C?logo=c&logoColor=white" alt="C Language">
 </div>
 
-![logo](https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.jpg)
+<div align="center">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.jpg" alt="logo">
+</div>
 
 LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
 
