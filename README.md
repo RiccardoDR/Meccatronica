@@ -1,17 +1,17 @@
 # :dolphin: LIFE DELFI: DEep Life Acoustic Finder
 
+LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
+
+<div align="center">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.png" alt="logo">
+</div>
+
 <div align="center">
   <img src="https://img.shields.io/badge/Raspberry%20Pi-Zero%202W-cc0000?logo=raspberry-pi&logoColor=white" alt="Raspberry Pi Zero 2W">
   <img src="https://img.shields.io/badge/Made%20with-Python%203.7%2B-blue?logo=python&logoColor=white" alt="Made with Python 3.7+">
   <img src="https://img.shields.io/badge/Made%20with-Shell-4EAA25?logo=gnu-bash&logoColor=white" alt="Shell Scripts">
   <img src="https://img.shields.io/badge/Made%20with-C-00599C?logo=c&logoColor=white" alt="C Language">
 </div>
-
-<div align="center">
-  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.png" alt="logo">
-</div>
-
-LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
 
 ## :bookmark_tabs: Indice
 
