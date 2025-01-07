@@ -28,7 +28,7 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
    - [:file_folder: Data Archive](#data-archive)
    - [:computer: Esempio d'utilizzo](#esempio-utilizzo)
 8. [:wrench: Utilizzo Utente Esperto](#utilizzo-utente-esperto)
-9. [:clipboard: Gantt](#gantt)
+9. [📊 Gantt](#gantt)
 10. [:clipboard: TC/TP](#tc)
 11. [🎯 KPI](#kpi)
 12. [:handshake: Contributors](#contributors)
