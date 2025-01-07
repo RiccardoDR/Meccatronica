@@ -1,35 +1,46 @@
 # 24.25_Marrone
 
-# LIFE DELFI: DEep Life Acoustic Finder
+# :dolphin: LIFE DELFI: DEep Life Acoustic Finder
+
+<div align="center">
+  <img src="https://img.shields.io/badge/Raspberry%20Pi-Zero%202W-cc0000?logo=raspberry-pi&logoColor=white" alt="Raspberry Pi Zero 2W">
+  <img src="https://img.shields.io/badge/Made%20with-Python%203.7%2B-blue?logo=python&logoColor=white" alt="Made with Python 3.7+">
+  <img src="https://img.shields.io/badge/Made%20with-Shell-4EAA25?logo=gnu-bash&logoColor=white" alt="Shell Scripts">
+  <img src="https://img.shields.io/badge/Made%20with-C-00599C?logo=c&logoColor=white" alt="C Language">
+</div>
+
+<div align="center">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.jpg" alt="logo">
+</div>
 
 LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
 
-## Indice
+## :bookmark_tabs: Indice
 
-1. [Che cos'è LIFE DELFI](#che-cosè-life-delfi)
-2. [Requisiti Hardware](#requisiti-hardware)
-3. [Requisiti Software](#requisiti-software)
-4. [Struttura Repository](#struttura-repository)
-5. [Installazione](#installazione)
-6. [Test](#test)
-7. [Utilizzo Utente](#utilizzo-utente)
-   - [AI Detector](#ai-detector)
-   - [Audio Recording](#audio-recording)
-   - [Audio Output](#audio-output)
-   - [Data Archive](#data-archive)
-8. [Utilizzo Utente Esperto](#utilizzo-utente-esperto)
-9. [Contributors](#contributors)
+1. [:dolphin: Che cos'è LIFE DELFI](#che-cose-life-delfi)
+2. [:hammer_and_wrench: Requisiti Hardware](#requisiti-hardware)
+3. [:computer: Requisiti Software](#requisiti-software)
+4. [:file_folder: Struttura Repository](#struttura-repository)
+5. [:gear: Installazione](#installazione)
+6. [:test_tube: Test](#test)
+7. [:busts_in_silhouette: Utilizzo Utente](#utilizzo-utente)
+   - [:robot: AI Detector](#ai-detector)
+   - [:studio_microphone: Audio Recording](#audio-recording)
+   - [:loud_sound: Audio Output](#audio-output)
+   - [:file_folder: Data Archive](#data-archive)
+8. [:wrench: Utilizzo Utente Esperto](#utilizzo-utente-esperto)
+9. [:handshake: Contributors](#contributors)
 
-## Che cos'è LIFE DELFI
+<h2 id="che-cose-life-delfi">:dolphin: Che cos'è LIFE DELFI</h2>
 
 Il progetto Life DELFI, cofinanziato dal Programma Life dell’Unione Europea, affronta la crescente problematica delle interazioni tra delfini e pesca professionale, con l’obiettivo di ridurre catture accidentali e conflitti tra pescatori e cetacei. In questo ambito, il nostro lavoro ruota attorno alla concezione e realizzazione di DELFi, un sistema innovativo che unisce ricerca scientifica, tecnologie avanzate e sostenibilità economica, promuovendo una convivenza armoniosa tra la conservazione marina e l’industria della pesca.
 
-### Architettura e Funzionamento
+### :building_construction: Architettura e Funzionamento
 DELFI si basa su idrofoni collegati a un Raspberry Pi Zero 2W, i quali consentono di raccogliere ed elaborare in tempo reale i segnali acustici subacquei. Un algoritmo di calcolo del TDOA (Time Difference of Arrival) determina l’orientamento della sorgente sonora, permettendo di emettere un suono nella direzione individuata. L’hardware è integrato nella “testa” di un pesce martello robotico, costituita da un tubo di alluminio concavo di circa 15 x 40 cm.
 
 ![disp](https://github.com/LabMACS/24.25_Marrone/blob/main/image/dispositivo.jpg)
 
-### Caratteristiche Principali
+### :star: Caratteristiche Principali
 - **Localizzazione**\
 DELFi sfrutta il TDOA per identificare la posizione e la direzione d’arrivo dei suoni prodotti, in particolare quelli emessi dal delfino tursiope.
 - **Classificazione Sonora**\
@@ -41,16 +52,16 @@ Un’interfaccia grafica accessibile via Wi-Fi semplifica il lavoro di operatori
 
 Grazie a queste funzionalità, DELFi non solo offre un approccio tecnologico avanzato ed economico alla protezione dei delfini (riducendo le catture accidentali e salvaguardando l’attrezzatura da pesca), ma risulta anche perfettamente in linea con gli obiettivi di Life DELFI, contribuendo a modelli di gestione sostenibili che tutelino sia le popolazioni di delfini sia gli interessi dei pescatori.
 
-## Requisiti Hardware
+<h2 id="requisiti-hardware">:hammer_and_wrench: Requisiti Hardware</h2>
 
 Di seguito sono elencati i componenti hardware necessari per la realizzazione del sistema:
 
 - **Raspberry Pi Zero 2W**
-   - Processore: ARM quad-core a 64 bit (1 GHz)
-   - RAM: 512 MB SDRAM
-   - Connettività: LAN wireless 802.11 b/g/n 2,4 GHz e Bluetooth 4.2 (BLE)
-   - Porte: 1 porta micro-HDMI e 2 micro-USB
-   - GPIO: 40 pin disponibili per l’espansione (alimentazione e segnali di controllo)
+  - Processore: ARM quad-core a 64 bit (1 GHz)
+  - RAM: 512 MB SDRAM
+   - - Connettività: LAN wireless 802.11 b/g/n 2,4 GHz e Bluetooth 4.2 (BLE)
+   - - Porte: 1 porta micro-HDMI e 2 micro-USB
+   - - GPIO: 40 pin disponibili per l’espansione (alimentazione e segnali di controllo)
 
 - **HiFiBerry DAC+ ADC Pro**
    - Interfaccia: connessione diretta al connettore GPIO del Raspberry Pi
@@ -58,6 +69,8 @@ Di seguito sono elencati i componenti hardware necessari per la realizzazione de
    - Caratteristiche audio:
       - ADC 192 kHz/24 bit su due canali di ingresso
       - Preamplificatore con guadagno di 40 dB integrato
+
+![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/rasp.png)
 
 - **Preamplificatore**
    - Stadi di amplificazione:
@@ -88,14 +101,14 @@ Di seguito sono elencati i componenti hardware necessari per la realizzazione de
       - 4 porte GPIO e 2 connessioni I2C aggiuntive
       - Pin di alimentazione 5 V e GND dal Raspberry Pi Zero 2W (impiegati anche per il modulo relè)
    - Controllo Relè: il pin 11 (GPIO17) del Raspberry Pi Zero 2W abilita o disabilita i due relè
-
-![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/rasp.png)
+ 
+![hardware](https://github.com/LabMACS/24.25_Marrone/blob/main/image/emissione.jpeg)
 
 Questi componenti, opportunamente integrati, costituiscono l’intero sistema di acquisizione ed emissione audio basato su Raspberry Pi Zero 2W e HiFiBerry. L’assembly board facilita la connessione e la disposizione fisica di tutte le parti. 
 
 > Nota: Le specifiche complete dei componenti (idrofoni, amplificatori, schemi di collegamento, etc.) sono disponibili nella cartella `docs/` del repository nel documento `documentazione.pdf`.
 
-## Requisiti Software
+<h2 id="requisiti-software">:computer: Requisiti Software</h2>
 
 - **Sistema Operativo**
    - [Raspberry Pi OS Lite (32-bit)](#https://www.raspberrypi.com/software/operating-systems/#raspberry-pi-os-legacy)
@@ -115,7 +128,7 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
  
 > Nota: Per maggiori dettagli relativi all’installazione e all'utilizzo fare riferimento al `manuale_sviluppatore.pdf` disponibile nella cartella `docs/` del repository.
 
-## Struttura repository
+<h2 id="struttura-repository">:open_file_folder: Struttura repository</h2>
 
 ```
 │── docs/
@@ -146,13 +159,13 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 └── README.md                       # Documentazione del progetto
 ```
 
-## Installazione
+<h2 id="installazione">:gear: Installazione</h2>
 
 Per avviare il sistema con l’immagine custom, seguire questi passaggi:
 
-1. **Download Immagine**\
+1. **:inbox_tray: Download Immagine**\
 Scaricare il file `delfi.iso.zip` all’interno del repository.
-2. **Preparazione SD**\
+2. **:floppy_disk: Preparazione SD**\
 Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un software equivalente.
 
     - Aprire **Raspberry Pi Imager**
@@ -160,23 +173,23 @@ Utilizzare [Raspberry Pi Imager](https://www.raspberrypi.com/software/) o un sof
     - Selezionare la SD card come destinazione.
     - Avviare la scrittura.
  
-4. Avvio su Raspberry Pi\
+4. **:rocket: Avvio su Raspberry Pi**\
 Inserire la SD card nel Raspberry Pi e accendere il dispositivo. Il sistema si avvierà con l’immagine personalizzata.
 
 ![imager](https://github.com/LabMACS/24.25_Marrone/blob/main/image/imager.png)
 
 Questa configurazione garantisce la corretta esecuzione delle funzionalità di registrazione, analisi e trasmissione dell’audio.
 
-## Test
+<h2 id="test">:test_tube: Test</h2>
 
 Sono disponibili diversi test per verificare il corretto funzionamento del modulo di localizzazione senza richiedere l’installazione del sistema operativo custom.
 
-### Requisiti:
+### :clipboard: Requisiti:
 
 - `python3` installato sul sistema.
 - File audio stereo in formato `.wav` come input per la localizzazione.
 
-### Esempio di utilizzo
+### :computer: Esempio di utilizzo
 
 1. Posizionarsi nella directory del progetto:
    ```bash
@@ -193,14 +206,14 @@ Sono disponibili diversi test per verificare il corretto funzionamento del modul
    python3 direzione.py 'Audio/0gradi.wav'
    ```
 
-### Risultati
+### :mag_right: Risultati
 
 Il risultato della localizzazione sarà visualizzato nel terminale, ad esempio:
 ```java
 Il suono arriva esattamente dal centro (0-3 gradi)
 ```
 
-## Utilizzo utente
+<h2 id="utilizzo-utente">:busts_in_silhouette: Utilizzo utente</h2>
 
 Dopo l’avvio del Raspberry Pi con l’immagine custom, verrà creata automaticamente una rete Wi-Fi denominata AIDD, accessibile tramite PC o smartphone (password: delfi2024). Una volta connessi, aprire il browser e navigare all’indirizzo:
 ```java
@@ -217,38 +230,38 @@ Da qui, si potranno utilizzare le principali funzionalità:
 
 Di seguito, alcune delle funzionalità disponibili tramite interfaccia:
 
-### AI Detector
+<h3 id="ai-detector">:robot: AI Detector</h2>
 
-1. **Acquisizione Audio**
+1. **:microphone: Acquisizione Audio**
    - L’acquisizione avviene tramite `JACK Audio Connection Kit`.
    - I dati vengono gestiti da un buffer circolare che separa i canali (sinistro e destro).
 
-2. **Elaborazione e Trasferimento**
+2. **:gear: Elaborazione e Trasferimento**
    - I dati audio sono inviati via socket TCP a un client Python.
    - Il segnale viene suddiviso in blocchi di 0,6 secondi.
    - Ogni blocco viene segmentato ulteriormente in blocchi da 0,2 secondi per l’elaborazione multithreading.
    - Viene generata una spettrogramma per ogni blocco, convertito in scala di grigi.
 
-3. **Inferenza (TensorFlow Lite)**
+3. **:brain: Inferenza (TensorFlow Lite)**
    - Ciascuno spettrogramma viene processato da un modello TFLite.
    - L’elaborazione avviene in parallelo su tre client.
    - Se la probabilità media di rilevazione supera 0,5, si attiva la localizzazione.
    - La direzione calcolata viene utilizzata per emettere un suono verso la sorgente rilevata.
    - I risultati sono inviati in formato JSON a un secondo dispositivo tramite `UART`.
 
-### Audio Recording
+<h3 id="audio-recording">:studio_microphone: Audio Recording</h2>
 
 - Registra 2 secondi di audio, elabora per 4 secondi, poi ripete il ciclo.
 - Analizza i segnali di entrambi i canali per ricavare l’orientamento della sorgente usando la cross-correlazione dei loro spettrogrammi.
 - Stima il TDOA (Time Difference of Arrival) per individuare la direzione del suono.
 
-### Audio Output
+<h3 id="audio-output">:loud_sound: Audio Output</h2>
 
 - Emette un audio di 30 secondi denominato orca_finale.wav, che simula il verso di un’orca.
 - L’emissione avviene in stereo, ma due relè permettono di controllare i canali in modo indipendente.
 - Utile per studi comportamentali su animali marini, simulando la presenza di predatori.
 
-### Data Archive
+<h3 id="data-archive">:file_folder: Data Archive</h2>
 
 Organizza e visualizza i file audio in due aree:
 
@@ -260,11 +273,11 @@ Organizza e visualizza i file audio in due aree:
    - Contiene i file elaborati dal sistema di rilevamento.
    - File di testo che specifica la validità della rilevazione per ogni traccia audio.
 
-## Utilizzo utente esperto
+<h2 id="utilizzo-utente-esperto">:wrench: Utilizzo utente esperto</h2>
 
 Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
 
-1. **Connessione SSH**
+1. **:electric_plug: Connessione SSH**
 
    Una volta connessi alla rete AIDD, aprire il terminale e digitare:
     ```bash
@@ -273,7 +286,7 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
     
    > Password: `raspberry`.
 
-2. **Avvio e Modifica Script**
+2. **:hammer_and_wrench: Avvio e Modifica Script**
 
     - Gli script che gestiscono l’interfaccia si trovano in `/var/www/cgi-bin`:
       ```bash
@@ -295,12 +308,12 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
       scp '<percorso_script_locale>' pi@10.0.0.1:'<percorso_script_da_sovrascrivere>'
       ```
 
-3. **Risultati e Log**
+3. **:clipboard: Risultati e Log**
     - Log e file audio vengono salvati in `/home/pi/data`.
     - I task `Audio Recording` e `AI Detector` producono log in formato `.log` e audio in `.wav`.
     - I file del modulo `AI Detector` sono in `/home/pi/data/Detections`
 
-4. **Visualizzazione Risultati**
+4. **:eyes: Visualizzazione Risultati**
 
     - Si può usare `sudo nano` per leggere un file di log:
         ```bash
@@ -324,7 +337,7 @@ Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
 
    In questo modo, ogni nuovo risultato verrà trasmesso in formato JSON tramite la porta seriale.
 
-## Contributors
+<h2 id="contributors">:handshake: Contributors</h2>
 
 | Contributor Name      | GitHub                                  |
 |:----------------------|:----------------------------------------|
