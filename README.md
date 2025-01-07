@@ -273,6 +273,10 @@ Organizza e visualizza i file audio in due aree:
    - Contiene i file elaborati dal sistema di rilevamento.
    - File di testo che specifica la validità della rilevazione per ogni traccia audio.
 
+<h3 id="esempio-utilizzo">:file_folder: Esempio d'utilizzo</h2>
+
+
+
 <h2 id="utilizzo-utente-esperto">:wrench: Utilizzo utente esperto</h2>
 
 Per chi desidera andare oltre l’interfaccia grafica e lavorare da terminale:
