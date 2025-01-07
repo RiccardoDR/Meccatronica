@@ -50,7 +50,7 @@ Un sistema basato su Machine Learning (reti neurali e modelli TensorFlow Lite) r
 - **Risposta Comportamentale**\
 Il dispositivo può emettere suoni di possibili predatori (ad esempio, orche) per studiare la reazione e i comportamenti dei cetacei.
 - **Interfaccia User-Friendly**\
-Un’interfaccia grafica accessibile via Wi-Fi semplifica il lavoro di operatori e ricercatori con competenze diverse.
+Un’interfaccia grafica accessibile via Wi-Fi semplifica il lavoro dell'utente finale.
 
 Grazie a queste funzionalità, DELFi non solo offre un approccio tecnologico avanzato ed economico alla protezione dei delfini (riducendo le catture accidentali e salvaguardando l’attrezzatura da pesca), ma risulta anche perfettamente in linea con gli obiettivi di Life DELFI, contribuendo a modelli di gestione sostenibili che tutelino sia le popolazioni di delfini sia gli interessi dei pescatori.
 
