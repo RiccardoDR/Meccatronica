@@ -1,5 +1,3 @@
-# 24.25_Marrone
-
 # :dolphin: LIFE DELFI: DEep Life Acoustic Finder
 
 <div align="center">
@@ -10,7 +8,7 @@
 </div>
 
 <div align="center">
-  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.jpg" alt="logo">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/logo.png" alt="logo">
 </div>
 
 LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorgenti acustiche subacquee, sviluppato come parte del Corso di Laboratorio di Meccatronica - Università Politecnica delle Marche.
@@ -28,6 +26,7 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
    - [:studio_microphone: Audio Recording](#audio-recording)
    - [:loud_sound: Audio Output](#audio-output)
    - [:file_folder: Data Archive](#data-archive)
+   - [:computer: Esempio d'utilizzo](#esempio-utilizzo)
 8. [:wrench: Utilizzo Utente Esperto](#utilizzo-utente-esperto)
 9. [:handshake: Contributors](#contributors)
 
@@ -273,9 +272,20 @@ Organizza e visualizza i file audio in due aree:
    - Contiene i file elaborati dal sistema di rilevamento.
    - File di testo che specifica la validità della rilevazione per ogni traccia audio.
 
-<h3 id="esempio-utilizzo">:file_folder: Esempio d'utilizzo</h2>
+<h3 id="esempio-utilizzo">:computer: Esempio d'utilizzo</h2>
 
+1. Avvio della registrazione:
+   - Dopo aver effettuato l'accesso all'interfaccia grafica, cliccare sul blocco "Audio Recording" per avviare la registrazione.
+   - Una volta avviata, il blocco cambierà colore diventando arancione, come mostrato in figura, per indicare che la registrazione è attiva.
 
+![esempio1](https://github.com/LabMACS/24.25_Marrone/blob/main/image/esempio1.png)
+
+2. Interruzione della registrazione:
+   - Per interrompere la registrazione, cliccare nuovamente sullo stesso blocco "Audio Recording".
+   - Al termine, apparirà un messaggio di conferma con la dicitura: "Audio Recording Stopped"
+   - Questo messaggio conferma che la registrazione è stata interrotta correttamente.
+
+![esempio2](https://github.com/LabMACS/24.25_Marrone/blob/main/image/esempio2.png)
 
 <h2 id="utilizzo-utente-esperto">:wrench: Utilizzo utente esperto</h2>
 
