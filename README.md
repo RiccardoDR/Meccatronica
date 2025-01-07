@@ -38,7 +38,7 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
 Il progetto Life DELFI, cofinanziato dal Programma Life dell’Unione Europea, affronta la crescente problematica delle interazioni tra delfini e pesca professionale, con l’obiettivo di ridurre catture accidentali e conflitti tra pescatori e cetacei. In questo ambito, il nostro lavoro ruota attorno alla concezione e realizzazione di DELFi, un sistema innovativo che unisce ricerca scientifica, tecnologie avanzate e sostenibilità economica, promuovendo una convivenza armoniosa tra la conservazione marina e l’industria della pesca.
 
 ### :building_construction: Architettura e Funzionamento
-DELFI si basa su idrofoni collegati a un Raspberry Pi Zero 2W, i quali consentono di raccogliere ed elaborare in tempo reale i segnali acustici subacquei. Un algoritmo di calcolo del TDOA (Time Difference of Arrival) determina l’orientamento della sorgente sonora, permettendo di emettere un suono nella direzione individuata. L’hardware è integrato nella “testa” di un pesce martello robotico, costituita da un tubo di alluminio concavo di circa 15 x 40 cm.
+DELFI si basa su idrofoni collegati a un Raspberry Pi Zero 2W, i quali consentono di raccogliere ed elaborare in tempo reale i segnali acustici subacquei. Un algoritmo di calcolo del TDOA (Time Difference of Arrival) determina l’orientamento della sorgente sonora, permettendo di emettere un suono nella direzione individuata. L’hardware è integrato nella “testa” di un pesce martello robotico, costituita da un tubo di plastica concavo di circa 15 x 40 cm.
 
 ![disp](https://github.com/LabMACS/24.25_Marrone/blob/main/image/dispositivo.jpg)
 
