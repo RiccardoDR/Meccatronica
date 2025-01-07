@@ -28,7 +28,7 @@ LIFE DELFI è un sistema avanzato di rilevamento, analisi e interazione con sorg
    - [:file_folder: Data Archive](#data-archive)
    - [:computer: Esempio d'utilizzo](#esempio-utilizzo)
 8. [:wrench: Utilizzo Utente Esperto](#utilizzo-utente-esperto)
-9. [📊 Gantt](#gantt)
+9. [:bar_chart: Gantt](#gantt)
 10. [:clipboard: TC/TP](#tc)
 11. [🎯 KPI](#kpi)
 12. [:handshake: Contributors](#contributors)
@@ -133,6 +133,9 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 <h2 id="struttura-repository">:open_file_folder: Struttura repository</h2>
 
 ```
+├── device2/
+│   ├── ssh.txt                     # Fle per configurazione ssh secondo dispositivo
+│   ├── wpa_supplicant.conf.txt     # Fle per configurazione Wi-Fi secondo dispositivo
 │── docs/
 │   ├── Deliverable1.xlsx           # Deliverable 1
 │   ├── Deliverable2.pdf            # Deliverable 2
@@ -148,8 +151,14 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 ├── image/
 │   ├── imager.png                  # Raspberry Pi Imager
 │   ├── interfaccia.png             # Interfaccia grafica
-│   ├── dispositivo.jpg             # Interfaccia grafica
-│   ├── rasp.png             # Interfaccia grafica
+│   ├── dispositivo.jpg             # Dispositivo assemblato
+│   ├── rasp.png                    # Raspberry + Hi-FiBerry
+│   ├── emissione.jpeg              # Modulo emissione
+│   ├── esempio1.png                # Esempio utilizzo modulo recording 1
+│   ├── esempio2.png                # Esempio utilizzo modulo recording 2
+│   ├── gantt.png                   # Gantt
+│   ├── emissione.jpeg              # Modulo emissione
+│   ├── logo.png              # Logo DELFI
 ├── software/
 │   ├── cgi-bin/                    # Script Bash per il controllo del sistema
 │   ├── Ecolocalizzazione/          # Modulo per il rilevamento sonoro
