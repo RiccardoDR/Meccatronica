@@ -158,7 +158,7 @@ if __name__ == "__main__":
                 # Accendo i relay
                 GPIO.setmode(GPIO.BCM)
                 PIN_ALIMENTAZIONE = 17
-                PIN_SINISTRO = 23
+                PIN_SINISTRO = 24
                 PIN_DESTRO = 27
                 GPIO.setup(PIN_ALIMENTAZIONE, GPIO.OUT)
                 GPIO.setup(PIN_SINISTRO, GPIO.OUT)

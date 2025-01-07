@@ -4,7 +4,7 @@ echo "Content-type: text/plain"
 echo ""
 
 # GPIO 17 pin 11 comanda relè alimentazione
-# GPIO 23 pin 16 comanda relè in2 collegato al sinistro (lungo)
+# GPIO 24 pin 16 comanda relè in2 collegato al sinistro (lungo)
 # GPIO 27 pin 13 comanda relè in1 collegato al destro
 
 # Imposta il volume al 100%
@@ -12,13 +12,13 @@ echo ""
 
 # Imposta la modalità GPIO (BCM)
 gpio -g mode 27 out
-gpio -g mode 23 out
+gpio -g mode 24 out
 gpio -g mode 17 out
 
 # Imposta il pin GPIO27 a livello basso
 gpio -g write 17 0
 gpio -g write 27 0
-gpio -g write 23 0
+gpio -g write 24 0
 
 # Avvio della riproduzione audio in loop in background e salva il PID
 nohup bash -c 'while true; do
