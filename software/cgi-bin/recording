@@ -18,7 +18,7 @@ nohup bash -c 'while true; do
     sudo arecord -d 2 -r 192000 -c 2 -f S16_LE "$file_audio"
 
     # Analizza il file audio e scrivi loutput in un file di log
-    python3 /home/pi/Progetto/direzione.py "$file_audio" >> /home/pi/Progetto/direzione.log 2>&1
+    python3 /home/pi/Progetto/direzione.py "$file_audio" >> /home/pi/data/direzione.log 2>&1
 
 done' > /dev/null 2>&1 &
 

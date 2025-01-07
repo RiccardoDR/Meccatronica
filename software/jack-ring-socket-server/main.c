@@ -75,13 +75,13 @@ int main (int argc, char *argv[]) {
 	jack_on_shutdown (client, jack_shutdown, 0);
 
 	// Registrazione delle porte di ingresso
-    input_port_left = jack_port_register(client, "input_left",
-                                         JACK_DEFAULT_AUDIO_TYPE,
-                                         JackPortIsInput, 0);
-
-    input_port_right = jack_port_register(client, "input_right",
+        input_port_left = jack_port_register(client, "input_left",
                                           JACK_DEFAULT_AUDIO_TYPE,
-                                          JackPortIsInput, 0);
+                                              JackPortIsInput, 0);
+
+        input_port_right = jack_port_register(client, "input_right",
+                                            JACK_DEFAULT_AUDIO_TYPE,
+                                                JackPortIsInput, 0);
 
 	if (input_port_left == NULL || input_port_right == NULL) {
         fprintf(stderr, "no more JACK ports available\n");

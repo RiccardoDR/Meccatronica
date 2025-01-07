@@ -10,7 +10,7 @@ void *connection_handler(void *socket_desc)
 	//Get the socket descriptor
 	int sock = *(int*)socket_desc;
 	int readed;
-	char client_data[1024];
+	char client_data[4096];
 	char out[256];
 	while ((readed = recv(sock, client_data, sizeof(client_data),0)) > 0) {
             if (strncmp(client_data,"rate",4)==0){

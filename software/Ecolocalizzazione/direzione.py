@@ -1,5 +1,7 @@
 import sys
 import numpy as np
+import serial
+import json
 from scipy.io import wavfile
 from scipy.signal import butter, filtfilt
 
@@ -95,8 +97,8 @@ def main():
 
         left_channel = data[:, 0]  # Estrai il canale sinistro
         right_channel = data[:, 1]  # Estrai il canale destro
-        speed_of_sound = 343.0  # Velocità del suono in aria (m/s)
-        microphone_distance = 0.40  # Distanza tra i microfoni (metri)
+        speed_of_sound = 330  # Velocità del suono in aria 330, 1460 (m/s)
+        microphone_distance = 0.46  # Distanza tra i microfoni (metri)
 
         # Calcola il massimo TDOA teorico in campioni
         max_tdoa_samples = int((microphone_distance / speed_of_sound) * sample_rate)
@@ -118,16 +120,27 @@ def main():
         # Calcola l'angolo di provenienza del suono
         angle = np.arcsin(tdoa * speed_of_sound / microphone_distance)
         angle_degrees = np.degrees(angle)
+        print(f"Audio: {file_wav}")
 
         # Determina la direzione del suono
         if tdoa < 0.000061 and tdoa > -0.000061:
             result = "Il suono arriva esattamente dal centro (0-3 gradi)"
+            result_2 = {"direzione": "centro", "angolo": 0}
         elif tdoa > 0:
             result = f"Il suono proviene da sinistra con un angolo di {angle_degrees:.2f} gradi"
+            result_2 = {"direzione": "sinistra", "angolo": round(angle_degrees, 2)}
         else:
             result = f"Il suono proviene da destra con un angolo di {abs(angle_degrees):.2f} gradi"
+            result_2 = {"direzione": "destra", "angolo": round(abs(angle_degrees), 2)}
 
-        print(result)
+        # Converti il dizionario in stringa JSON
+        result_json = json.dumps(result_2)
+
+        # Invio del JSON tramite UART
+        uart = serial.Serial('/dev/serial0', baudrate=9600, timeout=1)
+        uart.write(result_json.encode())
+
+        print(f"{result}\n")
     except Exception as e:
         print("Rilevazione fallita")
         print(f"Errore: {e}")

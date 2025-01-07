@@ -58,6 +58,10 @@ def get_sample():
  
     # Separare i canali (sinistro e destro)
     stereo_data = myblock.reshape(-1, 2)  # (n_samples, 2) per 2 canali
+
+    with open(log_file_path, "a") as log_file:
+            log_file.write(f"LEN: {len(stereo_data)}\n")
+
     left_channel = stereo_data[:, 0]  # Primo canale (sinistro)
     right_channel = stereo_data[:, 1]  # Secondo canale (destro)
 
