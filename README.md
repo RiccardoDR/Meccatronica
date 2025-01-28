@@ -121,9 +121,9 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 - **Python**
    - Python 3 (versione ≥ 3.7): consigliato l’utilizzo di ambienti virtuali (venv) per isolare le dipendenze.
    - Librerie:
-      - numpy, scipy per l’elaborazione numerica e di segnale.
-      - tensorflow-lite per l’inferenza dei modelli di Machine Learning.
-      - Altre librerie di supporto (es. pyserial per la comunicazione UART).
+      - [numpy](#https://numpy.org/install/), [scipy](#https://scipy.org/install/#installing-with-pip) per l’elaborazione numerica e di segnale.
+      - [tensorflow-lite](#https://pypi.org/project/tflite/) per l’inferenza dei modelli di Machine Learning.
+      - Altre librerie di supporto (es. [pyserial](#https://pypi.org/project/pyserial/) per la comunicazione UART).
 - **Compilatori e Tool di Build (per Componenti C)**
    - gcc: compilatore C indispensabile per eventuali moduli o estensioni scritti in C.
    - make: gestore di build per progetti con Makefile.
@@ -260,11 +260,22 @@ Di seguito, alcune delle funzionalità disponibili tramite interfaccia:
    - La direzione calcolata viene utilizzata per emettere un suono verso la sorgente rilevata.
    - I risultati sono inviati in formato JSON a un secondo dispositivo tramite `UART`.
 
+**Diagramma delle sequenze:**
+<div align="center">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/sequenze_ai.png" alt="seq1", width=85%>
+</div>
+
 <h3 id="audio-recording">:studio_microphone: Audio Recording</h2>
 
 - Registra 2 secondi di audio, elabora per 4 secondi, poi ripete il ciclo.
 - Analizza i segnali di entrambi i canali per ricavare l’orientamento della sorgente usando la cross-correlazione dei loro spettrogrammi.
 - Stima il TDOA (Time Difference of Arrival) per individuare la direzione del suono.
+
+**Diagramma delle sequenze:**
+
+<div align="center">
+  <img src="https://github.com/LabMACS/24.25_Marrone/blob/main/image/sequenze_rec.png" alt="seq2" width=70%>
+</div>
 
 <h3 id="audio-output">:loud_sound: Audio Output</h2>
 
