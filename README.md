@@ -113,7 +113,7 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 <h2 id="requisiti-software">:computer: Requisiti Software</h2>
 
 - **Sistema Operativo**
-   - [Raspberry Pi OS Lite (32-bit)](#https://www.raspberrypi.com/software/operating-systems/#raspberry-pi-os-legacy)
+   - [Raspberry Pi OS Lite (32-bit)](https://www.raspberrypi.com/software/operating-systems/#raspberry-pi-os-legacy)
       - Consigliato per l’ambiente embedded su Raspberry Pi, ottimizzato per consumi e risorse ridotte.
 - **Librerie Audio**
    - ALSA (Advanced Linux Sound Architecture) come libreria principale per la gestione di ingressi/uscite audio.
@@ -121,9 +121,9 @@ Questi componenti, opportunamente integrati, costituiscono l’intero sistema di
 - **Python**
    - Python 3 (versione ≥ 3.7): consigliato l’utilizzo di ambienti virtuali (venv) per isolare le dipendenze.
    - Librerie:
-      - [numpy](#https://numpy.org/install/), [scipy](#https://scipy.org/install/#installing-with-pip) per l’elaborazione numerica e di segnale.
-      - [tensorflow-lite](#https://pypi.org/project/tflite/) per l’inferenza dei modelli di Machine Learning.
-      - Altre librerie di supporto (es. [pyserial](#https://pypi.org/project/pyserial/) per la comunicazione UART).
+      - [numpy](https://numpy.org/install/), [scipy](https://scipy.org/install/#installing-with-pip) per l’elaborazione numerica e di segnale.
+      - [tensorflow-lite](https://pypi.org/project/tflite/) per l’inferenza dei modelli di Machine Learning.
+      - Altre librerie di supporto (es. [pyserial](https://pypi.org/project/pyserial/) per la comunicazione UART).
 - **Compilatori e Tool di Build (per Componenti C)**
    - gcc: compilatore C indispensabile per eventuali moduli o estensioni scritti in C.
    - make: gestore di build per progetti con Makefile.
